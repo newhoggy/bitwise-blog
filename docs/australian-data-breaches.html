@@ -3,14 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>How bad were Australia&#39;s data breaches?</title>
-  <meta name="description" content="Twenty-four breaches from 2022 to 2026, drawn as one dot per 100,000 people and coloured by the worst thing each person lost, with knobs for the assumptions that reorder them.">
+  <title>How bad were Australia’s data breaches?</title>
+  <meta name="description" content="Twenty-six breaches from 2022 to 2026, drawn as one dot per 100,000 people and coloured by the worst thing each person lost, with knobs for the assumptions that reorder them.">
   <meta name="bh:kind" content="explainer">
   <meta name="bh:status" content="draft">
-  <meta name="bh:date" content="2026-12-11">
+  <meta name="bh:date" content="2026-12-12">
   <meta name="bh:authors" content="John Ky">
   <meta name="bh:tags" content="security, data visualisation, privacy">
-  <meta name="bh:image" content="#breach-explorer">
+  <meta name="bh:image" content="#bx-svg">
   <!-- Optional: <meta name="bh:example" content="true"> marks a page that only demonstrates the theme or a template: hidden by default (open any page with `?examples` to see it) and removed from the published site. `npm run new -- --example …` adds it. -->
   <!-- Optional: <meta name="bh:unlisted" content="true"> publishes the page but keeps it off the home page, search, backlinks and in-site links unless a page is opened with #unlisted=true. Discoverability only: anyone with the link can read it. `npm run new -- --unlisted …` adds it. -->
   <!-- Optional: <meta name="bh:image" content="#figure-id"> picks the picture on the social card (default: the first diagram or image). -->
@@ -18,21 +18,21 @@
   <link rel="canonical" href="https://bitwise.john-ky.io/docs/australian-data-breaches.html">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Bitwise Engineering">
-  <meta property="og:title" content="How bad were Australia&#39;s data breaches?">
-  <meta property="og:description" content="Twenty-four breaches from 2022 to 2026, drawn as one dot per 100,000 people and coloured by the worst thing each person lost, with knobs for the assumptions that reorder them.">
+  <meta property="og:title" content="How bad were Australia’s data breaches?">
+  <meta property="og:description" content="Twenty-six breaches from 2022 to 2026, drawn as one dot per 100,000 people and coloured by the worst thing each person lost, with knobs for the assumptions that reorder them.">
   <meta property="og:url" content="https://bitwise.john-ky.io/docs/australian-data-breaches.html">
   <meta property="og:image" content="https://bitwise.john-ky.io/docs/assets/og/australian-data-breaches.png">
   <meta property="og:image:type" content="image/png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="How bad were Australia&#39;s data breaches?: Highlight one kind of data">
-  <meta property="article:published_time" content="2026-12-11">
+  <meta property="og:image:alt" content="How bad were Australia’s data breaches?: Australian data breaches 2022 to 2026, one dot per 100,000 people, coloured by the worst data each lost. Tab to a breach to hear its breakdown.">
+  <meta property="article:published_time" content="2026-12-12">
   <meta property="article:author" content="John Ky">
   <meta property="article:tag" content="security">
   <meta property="article:tag" content="data visualisation">
   <meta property="article:tag" content="privacy">
   <meta name="twitter:card" content="summary_large_image">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"How bad were Australia's data breaches?","description":"Twenty-four breaches from 2022 to 2026, drawn as one dot per 100,000 people and coloured by the worst thing each person lost, with knobs for the assumptions that reorder them.","datePublished":"2026-12-11","author":[{"@type":"Person","name":"John Ky"}],"keywords":"security, data visualisation, privacy","url":"https://bitwise.john-ky.io/docs/australian-data-breaches.html","image":"https://bitwise.john-ky.io/docs/assets/og/australian-data-breaches.png","publisher":{"@type":"Organization","name":"Bitwise Engineering","url":"https://bitwise.john-ky.io/","logo":{"@type":"ImageObject","url":"https://bitwise.john-ky.io/theme/logo/apple-touch-icon.png"}}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"How bad were Australia’s data breaches?","description":"Twenty-six breaches from 2022 to 2026, drawn as one dot per 100,000 people and coloured by the worst thing each person lost, with knobs for the assumptions that reorder them.","datePublished":"2026-12-12","author":[{"@type":"Person","name":"John Ky"}],"keywords":"security, data visualisation, privacy","url":"https://bitwise.john-ky.io/docs/australian-data-breaches.html","image":"https://bitwise.john-ky.io/docs/assets/og/australian-data-breaches.png","publisher":{"@type":"Organization","name":"Bitwise Engineering","url":"https://bitwise.john-ky.io/","logo":{"@type":"ImageObject","url":"https://bitwise.john-ky.io/theme/logo/apple-touch-icon.png"}}}</script>
   <!-- bh:social:end -->
   <script>try{var t=localStorage.getItem("bh-theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
   <script src="../theme/examples.js"></script>
@@ -44,7 +44,8 @@
   <script src="../theme/bh.js" defer></script>
   <style>
 /* The breach explorer (#breach-explorer): one dot per 100,000 people, coloured by the worst data each lost.
-   Colours follow the table's column order: health, ID numbers, card/bank/loan, date of birth; contact only is muted. */
+   Colours follow the table's column order: health, ID numbers, card/bank/loan. The two mild groups, date of birth and
+   contact only, are two greys, so the colour sits on the people who lost something that cannot be shrugged off. */
 #breach-explorer .bx-controls {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(15rem, 100%), 1fr));
@@ -78,11 +79,12 @@
 #breach-explorer .bx-swatch[data-k="health"] { background: var(--series-1); }
 #breach-explorer .bx-swatch[data-k="id"] { background: var(--series-2); }
 #breach-explorer .bx-swatch[data-k="fin"] { background: var(--series-3); }
-#breach-explorer .bx-swatch[data-k="dob"] { background: var(--series-4); }
+#breach-explorer .bx-swatch[data-k="dob"] { background: var(--bx-dob); }
 #breach-explorer .bx-swatch[data-k="contact"] { background: var(--series-muted); }
 #breach-explorer .bx-swatch[data-k="unknown"] { border: 2px solid var(--text-muted); background: transparent; }
 #breach-explorer .chip[aria-pressed="true"] .bx-swatch { box-shadow: 0 0 0 1.5px var(--accent-contrast); }
 
+#breach-explorer { --bx-dob: color-mix(in srgb, var(--series-muted) 40%, var(--text-muted)); }
 #breach-explorer > .bx-svg { display: block; width: 100%; height: 34rem; overflow: visible; }
 #breach-explorer .bx-dot {
   fill: var(--series-muted);
@@ -94,17 +96,20 @@
 #breach-explorer .bx-dot[data-k="health"] { fill: var(--series-1); }
 #breach-explorer .bx-dot[data-k="id"] { fill: var(--series-2); }
 #breach-explorer .bx-dot[data-k="fin"] { fill: var(--series-3); }
-#breach-explorer .bx-dot[data-k="dob"] { fill: var(--series-4); }
+#breach-explorer .bx-dot[data-k="dob"] { fill: var(--bx-dob); }
 #breach-explorer .bx-dot[data-k^="u-"] { fill: var(--surface); }
 #breach-explorer .bx-dot[data-k="u-health"] { stroke: var(--series-1); }
 #breach-explorer .bx-dot[data-k="u-id"] { stroke: var(--series-2); }
 #breach-explorer .bx-dot[data-k="u-fin"] { stroke: var(--series-3); }
-#breach-explorer .bx-dot[data-k="u-dob"] { stroke: var(--series-4); }
+#breach-explorer .bx-dot[data-k="u-dob"] { stroke: var(--bx-dob); }
 #breach-explorer .bx-svg[data-emph="contact"] .bx-dot[data-k="contact"] { fill: var(--text-muted); }
 #breach-explorer .bx-dot.dim { fill: var(--series-muted); stroke: none; opacity: 0.35; }
 #breach-explorer .bx-dot.dim[data-k^="u-"] { fill: var(--surface); stroke: var(--series-muted); }
 #breach-explorer .bx-dot.soft { opacity: 0.15; }
 #breach-explorer .bx-dot.future { opacity: 0; }
+#breach-explorer .bx-breach.future { pointer-events: none; }
+#breach-explorer .bx-value.soft { opacity: 0.5; }
+#breach-explorer .bx-legend .chip { cursor: pointer; }
 #breach-explorer .bx-breach { outline: none; transition: opacity var(--dur-2); }
 #breach-explorer .bx-svg.hovering .bx-breach:not(.hot) { opacity: 0.25; }
 #breach-explorer .bx-breach:focus-visible .bx-dot { stroke: var(--text); }
@@ -142,13 +147,13 @@
 
     <header class="bh-hero">
       <p class="eyebrow">Explainer</p>
-      <h1>How bad were Australia&#39;s data breaches?</h1>
-      <p class="lede">Twenty-four breaches from 2022 to 2026, drawn as one dot per 100,000 people and coloured by the worst thing each person lost, with knobs for the assumptions that reorder them.</p>
+      <h1>How bad were Australia’s data breaches?</h1>
+      <p class="lede">Twenty-six breaches from 2022 to 2026, drawn as one dot per 100,000 people and coloured by the worst thing each person lost, with knobs for the assumptions that reorder them.</p>
       <dl class="bh-meta" data-auto>
         <div><dt>Status</dt><dd><span class="badge draft">draft</span></dd></div>
-        <div><dt>Updated</dt><dd><time datetime="2026-12-11">2026-12-11</time></dd></div>
+        <div><dt>Updated</dt><dd><time datetime="2026-12-12">2026-12-12</time></dd></div>
         <div><dt>Authors</dt><dd>John Ky</dd></div>
-        <div><dt>Reading time</dt><dd>8 min</dd></div>
+        <div><dt>Reading time</dt><dd>11 min</dd></div>
         <div><dt>Tags</dt><dd>security, data visualisation, privacy</dd></div>
       </dl>
     </header>
@@ -156,31 +161,31 @@
     <div class="tldr">
       <ul>
         <li>Rank a breach by what happened to each person in it, not by the worst kind of data it touched.</li>
-        <li>About 100 million people are counted across 24 breaches, 3.6 for every Australian, but two thirds of them lost only contact details or a date of birth.</li>
+        <li>About 100 million people are counted across 26 breaches, 3.6 for every Australian, but two thirds of them lost only contact details or a date of birth.</li>
         <li>The common mistake is to score a breach by every kind of data it leaked, as if everyone in it lost all of them.</li>
       </ul>
     </div>
 
     <h2 id="scored-by-kind">A chart that scores kinds of data</h2>
-    <p class="lead">In December 2026, in the week Woolworths and Australia Post were hacked, a chart of 21 Australian breaches went round on X. It put people affected on one axis and a harm score out of 100 on the other.</p>
+    <p class="lead">In December 2026, in the week Woolworths and Australia Post were hacked, a chart of 21 Australian breaches went round on X. It put people affected on one axis and a harm score out of 100 on the other. This page draws 26 breaches: the 21, three it did not have (Outabox, youX and SunDoctors) and two more found since (Prosura and the Tasmanian Education Department).</p>
     <p>Its author, lodo (@liamodoh), published the method: each kind of data taken earns points, and the points add up.<span class="sidenote">Health 30, ID numbers 25, full card or bank details 20, income or loan records 15, then 10 each for contact details, address, date of birth and passwords, and 5 for loyalty or order history, capped at 100.</span> That is a sensible first try. A breach that leaked health records really is worse than one that leaked email addresses.</p>
-    <p>The scores do follow the rubric. The trouble is what the rubric measures. Origin Energy scores 75, and 20 of those points are for full bank details. Origin found them for about 60 of its 900,000 customers. Every one of the other 899,940 lost a name, an address and a date of birth, the same as an Optus customer, yet the score puts all of them near the top of the chart.</p>
+    <p>The scores do follow the rubric. The trouble is what the rubric measures. Origin Energy scores 75: 20 points for full bank details, 25 for ID numbers, and 30 for contact details, an address and a date of birth. Origin found bank details for about 60 of its 900,000 customers and ID documents for about 100. Every one of the other 899,840 lost a name, an address and a date of birth, the same as the 7.4 million Optus customers who lost no ID, yet the score puts all of them near the top of the chart.</p>
     <p>So the score answers <em>how many kinds of data got out</em>. A reader wants to know <em>how bad it was for the people in it</em>. To answer that, count people, and give each person the worst thing <em>they</em> lost.</p>
 
     <details class="predict">
-      <summary>Medlab Pathology and Flight Centre both score 80 on that chart. Roughly how many people in each lost health information or an ID number: dozens, thousands or over a hundred thousand? Decide before you open this.</summary>
-      <p><strong>Medlab: over a hundred thousand.</strong> 128,608 of its 223,000 patients had a Medicare number taken, and 17,539 had a pathology record taken. That is about two people in three.</p>
-      <p><strong>Flight Centre: nobody knows.</strong> Flight Centre said only &ldquo;a very small percentage&rdquo; of the records held passport details, birth dates or, in rare cases, health information, and gave no count at all. The 80 comes from those kinds of data being present somewhere, which is all the rubric can see.</p>
+      <summary>Medlab Pathology and Flight Centre both score 80 on that chart. Roughly how many people in each lost health information or an ID number: dozens, thousands, over a hundred thousand, or has nobody said? Decide before you open this.</summary>
+      <p><strong>Medlab: over a hundred thousand.</strong> 128,608 of its 223,000 patients had a Medicare number taken, and 17,539 had a pathology record taken. Added together that is up to two people in three, if no one lost both.</p>
+      <p><strong>Flight Centre: nobody knows.</strong> Flight Centre said only &ldquo;a very small percentage&rdquo; of the records held passport details, birth dates or, in rare cases, health information, and gave no count at all, out of about 500,000 people. The 80 comes from those kinds of data being present somewhere, which is all the rubric can see.</p>
       <p>If you guessed the same answer for both, that is the rubric&#39;s model: equal scores, so equal harm. The explorer below has a knob for exactly this difference.</p>
     </details>
 
     <h2 id="explorer">One dot per 100,000 people</h2>
-    <p>Each dot below is 100,000 people, about the crowd at the MCG on Grand Final day. Its colour is the worst thing those people lost, from health information down to contact details only. A hollow dot is a group who <em>may</em> have lost that kind of data, in a breach whose company never said how many did. The rows start sorted by size, so the longest rows are the breaches that touched the most people. Notice how little colour the longest ones carry.</p>
+    <p>Each dot below is 100,000 people, about the crowd at the MCG on Grand Final day. Its colour is the worst thing those people lost, from health information down to contact details only. The two mild groups, a date of birth and contact details, are grey; colour marks health, ID numbers and card, bank or loan details. A hollow dot is a group who <em>may</em> have lost that kind of data, in a breach whose company never said how many did. The rows start sorted by size, so the longest rows are the breaches that touched the most people. Notice how little colour most of the longest ones carry.</p>
     <p>Then try these, one at a time:</p>
     <ol class="steps">
-      <li>Sort by <strong>people who lost health or ID numbers</strong>, and watch which rows climb.</li>
-      <li>Set <strong>Where a company gave no count</strong> to <strong>Assume everyone</strong>. The breaches that jump are the ones the original chart scored highest.</li>
-      <li>Tick <strong>Fade counts that are not people</strong>. The two longest rows are counts of email addresses and of records.</li>
+      <li>Sort by <strong>people who lost health or ID numbers</strong>, and watch which rows climb. The number beside each row is now that count.</li>
+      <li>Keep that sort and set <strong>Where a company gave no count</strong> to <strong>Assume everyone</strong>. Most of the breaches that jump, such as Medibank and Flight Centre, scored high on the original chart.</li>
+      <li>Tick <strong>Fade counts that are not people</strong>. The longest rows fade: Ticketek is a count of email addresses, Woolworths of records, and 6.1 million of Latitude&#39;s 14 million are old records.</li>
       <li>Group by <strong>Data lost</strong> to pool everyone, or by <strong>Year</strong> and press <strong>Play</strong> to watch them arrive.</li>
     </ol>
 
@@ -229,41 +234,51 @@
         <label class="control"><span>Breaches disclosed up to <output id="bx-month">Dec 2026</output></span>
           <input type="range" name="upto" min="0" max="51" value="51"></label>
       </div>
-      <p class="readout" id="bx-total" aria-live="polite">24 breaches, 100.5 million people counted.</p>
+      <p class="readout" id="bx-total" aria-live="polite">26 breaches, 100.9 million people counted.</p>
       <p class="readout bx-detail" id="bx-detail" aria-live="polite">Hover over, tap or tab to a breach for its breakdown.</p>
     </bh-playground>
 
     <aside class="callout"><p class="callout-title">Ducky asks</p>
       <p>Medlab&#39;s 17,539 health records don&#39;t show up as a dot at all. Is it broken?</p></aside>
-    <p>No: 17,539 people is less than a fifth of a dot. Each breach&#39;s dots are shared out by largest remainder, so a group smaller than about 50,000 people can round away. The detail line below the chart, and the table, keep every exact figure.</p>
+    <p>No: 17,539 people is less than a fifth of a dot. Each breach&#39;s dots are rounded so that they add up, which means a group smaller than about 50,000 people can round away. The detail line below the chart, and the table, keep every exact figure.</p>
 
     <h2 id="what-it-shows">What the knobs reveal</h2>
     <p class="lead">Size and severity barely overlap. The breaches that touched the most people mostly leaked what a phone book or a loyalty card already knows.</p>
     <ul>
-      <li><strong>The biggest rows are the least sensitive.</strong> Ticketek (17.6 million) and Woolworths (14 million) are the two longest rows, and both lost names, contact details and dates of birth. Neither count is even a count of people: one is email addresses and the other records.</li>
+      <li><strong>The biggest rows are mostly the least sensitive.</strong> Ticketek (17.6 million) and Woolworths (14 million) are the longest rows, and both lost names, contact details and dates of birth. Neither count is even a count of people: one is email addresses and the other records. There are exceptions: MediSecure&#39;s 12.9 million lost health records, and 7.9 million of Latitude&#39;s 14 million lost a licence number.</li>
       <li><strong>Health records are one breach.</strong> Of about 13.4 million people whose health information was taken, 12.9 million were in MediSecure, the electronic prescription service. Group by <strong>Data lost</strong> and the health row is almost one solid block of MediSecure.</li>
-      <li><strong>ID numbers are two breaches.</strong> Latitude Financial (7.9 million licence numbers) and Optus (2.1 million licence, passport or Medicare numbers) are about 10 of the 10.5 million known.</li>
-      <li><strong>The gaps are as big as the knowns.</strong> About 8.6 million people are in groups that may have lost something worse, but no company counted them. Medibank alone is up to 4.6 million: Medicare numbers for its ahm customers and passport numbers for international students. Assume everyone in those groups lost it and the ID row grows from 10.5 to about 17 million. That assumption is what lifts Flight Centre, Origin and the other high scorers on the original chart.</li>
-      <li><strong>2024 was the worst year by people, and 2026 by breaches.</strong> Play the timeline: 2024 adds 31.8 million, almost all of it Ticketek and MediSecure. 2026 has seven breaches, more than any other year, for 23.1 million.</li>
+      <li><strong>ID numbers are two breaches.</strong> Latitude Financial (7.9 million licence numbers) and Optus (2.1 million licence, passport or Medicare numbers) are about 10 of the 10.5 million known. MediSecure also lost its 12.9 million patients&#39; Medicare numbers, but a person is counted once, under the worst thing they lost, and that was health.</li>
+      <li><strong>The gaps are as big as the knowns.</strong> About 8.2 million people are in groups that may have lost something worse, but no company counted them. Medibank alone is up to 4.6 million: Medicare numbers for its ahm customers and passport numbers for international students. Assume everyone in those groups lost it and the ID row grows from 10.5 to about 16 million. That assumption is what lifts Flight Centre and the other high scorers on the original chart.</li>
+      <li><strong>2024 was the worst year by people, and 2026 by breaches.</strong> Play the timeline: 2024 adds 31.8 million, almost all of it Ticketek and MediSecure. 2026 has eight breaches, more than any other year, for 23.4 million. 2022 has six, but the list starts in September, so it is four months against twelve.</li>
     </ul>
-    <p>The total of about 100 million is not 100 million different people. Nothing here removes duplicates across breaches, and with 27.9 million Australians most people must appear more than once.<span class="sidenote">The Australian Bureau of Statistics put the population at 27.9 million on 31 March 2026.</span> The total is a count of exposures, which is why the readout divides it by the population: 3.6 exposures for every Australian.</p>
+    <p>The total of about 100 million is not 100 million different people. Nothing here removes duplicates across breaches, and with 27.9 million Australians most people must appear more than once.<span class="sidenote">The Australian Bureau of Statistics put the population at 27.9 million on 31 March 2026.</span> The total is a count of exposures, which is why the readout divides it by the population: 3.6 exposures for every Australian.<span class="sidenote">Latitude and Nissan also count New Zealanders, so the figure runs slightly high.</span></p>
 
     <h2 id="method">How each person was classified</h2>
     <p class="lead">Every breach becomes a list of people, each in one of five groups by the worst thing they lost. Five rules do the sorting, and each can move a breach a long way.</p>
     <ol>
-      <li><strong>Worst thing first.</strong> The groups, from worst: health information; ID numbers (licence, passport, Medicare); card, bank or loan details; date of birth; contact details only (name, address, email, phone). Health and ID come first because they cannot be changed, or cost time and money to replace.</li>
-      <li><strong>Subsets don&#39;t overlap.</strong> Where a company gave counts for several kinds of data, the counts are treated as different people. This is the worst case: overlap would leave more people in the milder groups. At Quest, 104,268 had ID numbers taken, and more than 400,000 had ID or card numbers, so about 296,000 lost card numbers only.</li>
+      <li><strong>Worst thing first.</strong> The groups, from worst: health information; ID numbers (licence, passport, Medicare); card, bank or loan details; date of birth; contact details only (name, address, email, phone). Health and ID come first because they are the hardest to change and the most useful to a fraudster. A date of birth cannot be changed either, but on its own it opens fewer doors. Passwords are not a group: they can be reset.</li>
+      <li><strong>Subsets don&#39;t overlap.</strong> Where a company gave counts for several kinds of data, the counts are treated as different people. This is the worst case: overlap would leave more people in the milder groups. At Medlab, 128,608 had Medicare numbers taken, 17,539 had pathology records and 28,286 had card numbers, so at most 174,433 of its 223,000 patients lost any of them. If some lost two, fewer did, and more are in the milder groups.</li>
       <li><strong>Everyone else gets the data everyone lost.</strong> Optus customers without an ID number taken still lost a name, a date of birth, an email address and a phone number, so they count under date of birth.</li>
       <li><strong>A kind of data with no count is a hollow group.</strong> It may be most of the breach or a handful. The knob decides: leave it hollow, give it to nobody, or give it to everyone it could cover. &ldquo;Everyone it could cover&rdquo; is capped where the company said who could have been involved, such as Medibank&#39;s 4.6 million ahm and international customers.</li>
-      <li><strong>The count is the company&#39;s own where it gave one.</strong> Otherwise it is the regulator&#39;s, the police&#39;s or the attacker&#39;s, and the table says which. Only customers count: Australia Post&#39;s 335,000 staff records are left out, as the original chart left them out. Dates are when each breach was disclosed, not when it happened.</li>
+      <li><strong>The count is the company&#39;s own where it gave one.</strong> Otherwise it is the regulator&#39;s (the Office of the Australian Information Commissioner, OAIC), the police&#39;s or the attacker&#39;s, and the table says which. Customers are what count: Australia Post&#39;s 335,000 staff records are left out, as the original chart left them out, though Nissan&#39;s figure includes some dealers and staff, which its row says. Dates are when each breach was disclosed, not when it happened.</li>
     </ol>
     <details class="disclosure">
       <summary>Why not keep the original chart&#39;s scale and change the score?</summary>
       <p>A score out of 100 has to collapse a breach to one number, and every way of doing that hides something. The worst data present inflates breaches like Flight Centre&#39;s. An average buries Medibank&#39;s 480,000 published health claims under 9 million people who lost a date of birth. Drawing the people themselves keeps both: you can see the 480,000 as a strip of colour inside a long grey row.</p>
     </details>
 
+    <h2 id="who-is-missing">Who is not on the chart</h2>
+    <p class="lead">This is not a census. A breach is drawn here when it was publicly reported, in Australia, between September 2022 and December 2026, with a count of at least 100,000 people that someone published.</p>
+    <p>That rule leaves out three kinds of breach, and a reader should not mistake them for safe.</p>
+    <ul>
+      <li><strong>No Australian count.</strong> Ticketmaster in 2024 was a global breach of hundreds of millions of accounts, with no official Australian figure. HWL Ebsworth, the law firm, lost files belonging to federal agencies in 2023 and published no total of people.</li>
+      <li><strong>Never named.</strong> The OAIC&#39;s reports count large breaches whose companies were never named. A company has to tell the regulator and the people affected, not the public.</li>
+      <li><strong>Still being counted.</strong> This page was last updated on 12 December 2026, when more breaches were being disclosed each day. Any that had no count yet are not drawn.</li>
+    </ul>
+    <p>Government is thin for the same reasons. Only one department, Tasmania&#39;s, has a published count here. Federal agencies are seldom named when they are breached, and state agencies are outside the federal notification scheme. So the chart can show what organisations count and disclose: hollow dots show a missing breakdown, and the missing breaches show a missing headcount.</p>
+
     <h2 id="data">The breaches</h2>
-    <p>Each person appears once in the row of their breach, under the worst thing they lost. &ldquo;No count&rdquo; means the company said that kind of data was taken from some people but not how many. The last column says what kind of number the headline count is.</p>
+    <p>Each person appears once in the row of their breach, under the worst thing they lost. &ldquo;No count&rdquo; means the company said that kind of data was taken from some people but not how many. The last column says what kind of number the headline count is. Have I Been Pwned is a public site that lists breached email addresses.</p>
 
     <div class="table-wrap wide" id="breach-data" data-linkable>
       <table id="breach-table">
@@ -277,28 +292,40 @@
           <tr data-date="2022-10" data-people="2200000" data-base="contact" data-maybe="dob:1000000" data-orig="30" data-basis="customers, per Woolworths Group" data-note="1.2 million lost only an email address. Dates of birth were held only for customers who had to prove their age."><td>MyDeal</td><td>Oct 2022</td><td class="num">2.2m</td><td class="num">–</td><td class="num">–</td><td class="num">–</td><td class="num">no count</td><td class="num">2.2m</td><td>People (company)</td></tr>
           <tr data-date="2022-10" data-people="928760" data-base="dob" data-orig="35" data-basis="people, per the OAIC"><td>Vinomofo</td><td>Oct 2022</td><td class="num">928,760</td><td class="num">–</td><td class="num">–</td><td class="num">–</td><td class="num">928,760</td><td class="num">–</td><td>People (OAIC)</td></tr>
           <tr data-date="2022-12" data-people="132000" data-base="contact" data-orig="20" data-basis="customers, per Telstra" data-note="Unlisted names, numbers and addresses were published by a database error, not a hack."><td>Telstra</td><td>Dec 2022</td><td class="num">132,000</td><td class="num">–</td><td class="num">–</td><td class="num">–</td><td class="num">–</td><td class="num">132,000</td><td>People (company)</td></tr>
-          <tr data-date="2023-02" data-short="Good Guys" data-people="1850000" data-firm="325000" data-base="contact" data-maybe="dob:325000" data-orig="40" data-basis="325,000 account holders plus 1.5 million members who may have been affected" data-note="Dates of birth were held only for account holders who gave one."><td>The Good Guys</td><td>Feb 2023</td><td class="num">1.85m</td><td class="num">–</td><td class="num">–</td><td class="num">–</td><td class="num">no count</td><td class="num">1.85m</td><td>325,000 people, plus 1.5m who &ldquo;may&rdquo; be</td></tr>
-          <tr data-date="2023-03" data-short="Latitude" data-people="14000000" data-id="7900000" data-base="dob" data-orig="70" data-basis="customers, past customers and applicants in Australia and New Zealand, per Latitude" data-note="About 53,000 passport numbers are among the ID numbers."><td>Latitude Financial</td><td>Mar 2023</td><td class="num">14.0m</td><td class="num">–</td><td class="num">7.9m</td><td class="num">–</td><td class="num">6.1m</td><td class="num">–</td><td>People, with New Zealand (company)</td></tr>
+          <tr data-date="2023-02" data-short="Good Guys" data-people="1825000" data-firm="325000" data-base="contact" data-maybe="dob:325000" data-orig="40" data-basis="325,000 account holders plus 1.5 million members who may have been affected" data-note="Dates of birth were held only for account holders who gave one."><td>The Good Guys</td><td>Feb 2023</td><td class="num">1.825m</td><td class="num">–</td><td class="num">–</td><td class="num">–</td><td class="num">no count</td><td class="num">1.825m</td><td>325,000 people, plus 1.5m who &ldquo;may&rdquo; be</td></tr>
+          <tr data-date="2023-03" data-short="Latitude" data-people="14000000" data-firm="7900000" data-id="7900000" data-base="dob" data-orig="70" data-basis="7.9 million licence numbers plus 6.1 million older records, for customers, past customers and applicants in Australia and New Zealand, per Latitude" data-note="About 53,000 passport numbers are among the ID numbers. The 6.1 million older records go back to 2005."><td>Latitude Financial</td><td>Mar 2023</td><td class="num">14.0m</td><td class="num">–</td><td class="num">7.9m</td><td class="num">–</td><td class="num">6.1m</td><td class="num">–</td><td>Records, with New Zealand (company)</td></tr>
+          <tr data-date="2023-04" data-short="Tas Educ." data-people="150000" data-firm="0" data-base="contact" data-maybe="fin:150000" data-basis="people and businesses notified, per the Tasmanian Government" data-note="Not on the original chart. Names, addresses, invoices and bank statements; bank account numbers for an unknown number of people and businesses."><td>Tasmanian Education Dept</td><td>Apr 2023</td><td class="num">150,000</td><td class="num">–</td><td class="num">–</td><td class="num">no count</td><td class="num">–</td><td class="num">150,000</td><td>People and businesses notified</td></tr>
           <tr data-date="2023-09" data-people="836000" data-firm="0" data-base="dob" data-orig="30" data-basis="unique email addresses, per Have I Been Pwned"><td>Dymocks</td><td>Sep 2023</td><td class="num">836,000</td><td class="num">–</td><td class="num">–</td><td class="num">–</td><td class="num">836,000</td><td class="num">–</td><td>Email addresses (Have I Been Pwned)</td></tr>
           <tr data-date="2023-09" data-people="193000" data-base="contact" data-orig="40" data-basis="customers, per Pizza Hut Australia" data-note="Card numbers were masked, so they count as contact details."><td>Pizza Hut</td><td>Sep 2023</td><td class="num">193,000</td><td class="num">–</td><td class="num">–</td><td class="num">–</td><td class="num">–</td><td class="num">193,000</td><td>People (company)</td></tr>
           <tr data-date="2024-02" data-people="232000" data-base="dob" data-orig="35" data-basis="current and former customers, per Tangerine"><td>Tangerine</td><td>Feb 2024</td><td class="num">232,000</td><td class="num">–</td><td class="num">–</td><td class="num">–</td><td class="num">232,000</td><td class="num">–</td><td>People (company)</td></tr>
-          <tr data-date="2024-03" data-short="Nissan" data-people="100000" data-id="10000" data-base="contact" data-orig="60" data-basis="customers, dealers and staff in Australia and New Zealand, per Nissan" data-note="About 10% had government ID taken: Medicare, passport, tax file or licence numbers."><td>Nissan Oceania</td><td>Mar 2024</td><td class="num">100,000</td><td class="num">–</td><td class="num">10,000</td><td class="num">–</td><td class="num">–</td><td class="num">90,000</td><td>People, with New Zealand (company)</td></tr>
+          <tr data-date="2024-03" data-short="Nissan" data-people="100000" data-id="10000" data-base="fin" data-orig="60" data-basis="customers, dealers and staff in Australia and New Zealand, per Nissan" data-note="About 10% had government ID taken: Medicare, passport, tax file or licence numbers. Most of the rest had loan statements and salary details taken, which Nissan did not count."><td>Nissan Oceania</td><td>Mar 2024</td><td class="num">100,000</td><td class="num">–</td><td class="num">10,000</td><td class="num">about 90,000</td><td class="num">–</td><td class="num">–</td><td>People, with New Zealand (company)</td></tr>
           <tr data-date="2024-05" data-short="Outabox" data-people="1000000" data-firm="0" data-base="contact" data-maybe="id:1000000" data-basis="&ldquo;up to&rdquo; a million club and pub patrons, per NSW Police" data-note="Not on the original chart. Parts of driver licences were exposed, for an unknown number of patrons."><td>Outabox club sign-ins</td><td>May 2024</td><td class="num">1.0m</td><td class="num">–</td><td class="num">no count</td><td class="num">–</td><td class="num">–</td><td class="num">1.0m</td><td>&ldquo;Up to&rdquo; (NSW Police)</td></tr>
           <tr data-date="2024-05" data-people="12900000" data-health="12900000" data-base="health" data-orig="85" data-basis="people, per MediSecure, which could not say exactly who" data-note="Prescription records, with Medicare numbers, from 2019 to 2023."><td>MediSecure</td><td>May 2024</td><td class="num">12.9m</td><td class="num">12.9m</td><td class="num">–</td><td class="num">–</td><td class="num">–</td><td class="num">–</td><td>People (company)</td></tr>
           <tr data-date="2024-05" data-people="17600000" data-firm="0" data-base="dob" data-orig="30" data-basis="unique email addresses, per Have I Been Pwned; Ticketek published no count"><td>Ticketek</td><td>May 2024</td><td class="num">17.6m</td><td class="num">–</td><td class="num">–</td><td class="num">–</td><td class="num">17.6m</td><td class="num">–</td><td>Email addresses (Have I Been Pwned)</td></tr>
           <tr data-date="2025-07" data-people="5700000" data-dob="1100000" data-base="contact" data-orig="35" data-basis="customers, per Qantas" data-note="Most lost a name, an email address and a frequent flyer number."><td>Qantas</td><td>Jul 2025</td><td class="num">5.7m</td><td class="num">–</td><td class="num">–</td><td class="num">–</td><td class="num">1.1m</td><td class="num">4.6m</td><td>People (company)</td></tr>
           <tr data-date="2025-08" data-people="280000" data-firm="0" data-base="contact" data-orig="30" data-basis="active email addresses, per TPG Telecom"><td>iiNet</td><td>Aug 2025</td><td class="num">280,000</td><td class="num">–</td><td class="num">–</td><td class="num">–</td><td class="num">–</td><td class="num">280,000</td><td>Email addresses (company)</td></tr>
+          <tr data-date="2026-01" data-short="Prosura" data-people="300000" data-firm="0" data-base="contact" data-maybe="id:300000" data-basis="up to 300,000 people, per press reports; Prosura gave no count" data-note="Not on the original chart. Claims data, which may include driver licences and images of them. Prosura trades as Hiccup."><td>Prosura</td><td>Jan 2026</td><td class="num">300,000</td><td class="num">–</td><td class="num">no count</td><td class="num">–</td><td class="num">–</td><td class="num">300,000</td><td>&ldquo;Up to&rdquo; (press reports)</td></tr>
           <tr data-date="2026-02" data-people="444538" data-firm="0" data-id="229236" data-base="fin" data-basis="the attacker&#39;s figure; youX confirmed a breach but gave no count" data-note="Not on the original chart. Loan applications; the ID numbers are the attacker&#39;s count of driver licences."><td>youX</td><td>Feb 2026</td><td class="num">444,538</td><td class="num">–</td><td class="num">229,236</td><td class="num">215,302</td><td class="num">–</td><td class="num">–</td><td>The attacker&#39;s claim</td></tr>
           <tr data-date="2026-06" data-people="280000" data-firm="0" data-base="contact" data-maybe="health:280000" data-basis="people notified, a wider group than those affected, per Australian Clinical Labs" data-note="Not on the original chart. Some health information, mostly about skin cancer checks."><td>SunDoctors</td><td>Jun 2026</td><td class="num">280,000</td><td class="num">no count</td><td class="num">–</td><td class="num">–</td><td class="num">–</td><td class="num">280,000</td><td>People notified, a wider group</td></tr>
-          <tr data-date="2026-07" data-short="Origin" data-people="900000" data-fin="60" data-base="dob" data-maybe="id:900000" data-orig="75" data-basis="current and former customers, per Origin" data-note="Full bank details for about 60 people; ID documents and concession numbers &ldquo;in limited circumstances&rdquo;, uncounted."><td>Origin Energy</td><td>Jul 2026</td><td class="num">900,000</td><td class="num">–</td><td class="num">no count</td><td class="num">about 60</td><td class="num">899,940</td><td class="num">–</td><td>People (company)</td></tr>
-          <tr data-date="2026-08" data-short="Quest" data-people="1991613" data-id="104268" data-fin="295732" data-base="contact" data-orig="75" data-basis="customers, per Quest" data-note="Card numbers include 46,727 with their CVV."><td>Quest Apartment Hotels</td><td>Aug 2026</td><td class="num">1,991,613</td><td class="num">–</td><td class="num">104,268</td><td class="num">about 296,000</td><td class="num">–</td><td class="num">1.59m</td><td>People (company)</td></tr>
-          <tr data-date="2026-11" data-people="500000" data-firm="0" data-base="contact" data-maybe="health:500000 id:500000 dob:500000" data-orig="80" data-basis="names, per media reports; Flight Centre gave no number" data-note="Flight Centre said a very small percentage of records held passport details, birth dates or, rarely, health information."><td>Flight Centre</td><td>Nov 2026</td><td class="num">500,000</td><td class="num">no count</td><td class="num">no count</td><td class="num">–</td><td class="num">no count</td><td class="num">500,000</td><td>Media reports</td></tr>
+          <tr data-date="2026-07" data-short="Origin" data-people="900000" data-id="100" data-fin="60" data-base="dob" data-orig="75" data-basis="current and former customers, per Origin" data-note="Full bank account numbers for about 60 people and ID document numbers for about 100, in Origin&#39;s later update."><td>Origin Energy</td><td>Jul 2026</td><td class="num">900,000</td><td class="num">–</td><td class="num">about 100</td><td class="num">about 60</td><td class="num">899,840</td><td class="num">–</td><td>People (company)</td></tr>
+          <tr data-date="2026-08" data-short="Quest" data-people="1991613" data-id="104268" data-fin="344466" data-base="contact" data-orig="75" data-basis="customers, per Quest" data-note="Card numbers are 297,739 without their CVV and 46,727 with it."><td>Quest Apartment Hotels</td><td>Aug 2026</td><td class="num">1,991,613</td><td class="num">–</td><td class="num">104,268</td><td class="num">344,466</td><td class="num">–</td><td class="num">1.54m</td><td>People (company)</td></tr>
+          <tr data-date="2026-11" data-short="Flight C." data-people="500000" data-firm="0" data-base="contact" data-maybe="health:500000 id:500000 dob:500000" data-orig="80" data-basis="names, per media reports; Flight Centre gave no number" data-note="Flight Centre said a very small percentage of records held passport details, birth dates or, rarely, health information."><td>Flight Centre</td><td>Nov 2026</td><td class="num">500,000</td><td class="num">no count</td><td class="num">no count</td><td class="num">–</td><td class="num">no count</td><td class="num">500,000</td><td>Media reports</td></tr>
           <tr data-date="2026-12" data-people="14000000" data-firm="0" data-base="dob" data-orig="35" data-basis="Everyday Rewards records, per Woolworths, which was still counting people"><td>Woolworths</td><td>Dec 2026</td><td class="num">14.0m</td><td class="num">–</td><td class="num">–</td><td class="num">–</td><td class="num">14.0m</td><td class="num">–</td><td>Records (company)</td></tr>
           <tr data-date="2026-12" data-short="Aus Post" data-people="5000000" data-base="contact" data-orig="20" data-basis="customers, per Australia Post" data-note="Sender and receiver details. Records of 335,000 staff, with salaries, are not counted here."><td>Australia Post</td><td>Dec 2026</td><td class="num">5.0m</td><td class="num">–</td><td class="num">–</td><td class="num">–</td><td class="num">–</td><td class="num">5.0m</td><td>People (company)</td></tr>
         </tbody>
       </table>
     </div>
     <p>The original chart&#39;s scores, which the explorer can sort by, were read off its picture by eye. Outabox, youX and SunDoctors were not on it.</p>
+
+    <h2 id="reading-the-next-one">Reading the next headline</h2>
+    <p class="lead">So how bad were they? Mostly mild, with a few that were very bad for a few million people, and no way to tell which from the headline number.</p>
+    <p>The next time a breach makes the news, ask four things before you decide how worried to be.</p>
+    <ol class="steps">
+      <li><strong>Count of what?</strong> People, records or email addresses. Ticketek&#39;s 17.6 million was email addresses.</li>
+      <li><strong>Worst thing lost, by how many?</strong> A kind of data is only a harm for the people who lost it. Origin&#39;s 20 bank points were for 60 people.</li>
+      <li><strong>Who counted, and what did they leave out?</strong> A hollow dot is an honest answer to a question the company did not answer.</li>
+      <li><strong>Is the number still moving?</strong> Latitude went from 330,000 to 14 million within weeks.</li>
+    </ol>
 
     <h2 id="further-reading">Sources</h2>
     <ul>
@@ -310,15 +337,16 @@
       <li><a href="https://haveibeenpwned.com/Breach/Dymocks">Have I Been Pwned on Dymocks</a> and <a href="https://haveibeenpwned.com/Breach/Ticketek">on Ticketek</a>.</li>
       <li><a href="https://www.itnews.com.au/news/tangerine-telecom-says-customer-data-of-232000-affected-by-cyber-incident-605337">iTnews on Tangerine</a>, <a href="https://www.theregister.com/2024/03/14/nissan_oceania_100k_affected/">The Register on Nissan</a> and <a href="https://ia.acs.org.au/article/2024/data-of-1m-clubsnsw-patrons-compromised.html">Information Age on Outabox</a>.</li>
       <li><a href="https://www.sbs.com.au/news/article/personal-data-of-12-9-million-australians-stolen-in-medisecure-cyber-attack/apqpt2iqr">SBS on MediSecure</a> and <a href="https://www.computerweekly.com/news/366627295/Qantas-details-impact-of-data-breach-on-57-million-customers">Computer Weekly on Qantas</a>.</li>
+      <li><a href="https://www.insurancebusinessmag.com/au/news/cyber/prosura-cyber-incident-triggers-shutdown-of-key-online-services-561229.aspx">Insurance Business on Prosura</a> and <a href="https://www.itnews.com.au/news/tas-gov-details-data-breached-in-goanywhere-hack-593008">iTnews on the Tasmanian Education Department</a>.</li>
       <li><a href="https://www.sbs.com.au/news/article/internet-service-provider-iinet-hacked-with-280-000-customers-emails-phone-numbers-exposed/j2i1tvv81">SBS on iiNet</a>, <a href="https://idm.net.au/node/15504">IDM on youX</a> and <a href="https://whbl.com/2026/06/17/australian-clinical-labs-says-limited-data-taken-in-sundoctors-cyberattack/">Reuters on SunDoctors</a>.</li>
-      <li><a href="https://www.abc.net.au/news/2026-07-28/origin-energy-data-breach-900k-customers-impacted/106961804">ABC News on Origin</a>, <a href="https://ia.acs.org.au/article/2026/quest-breach-included-thousands-of-credit-card-cvvs.html">Information Age on Quest</a> and <a href="https://www.helpnetsecurity.com/2026/11/27/flight-centre-travel-group-data-breach-booking-system/">Help Net Security on Flight Centre</a>.</li>
+      <li><a href="https://www.abc.net.au/news/2026-07-28/origin-energy-data-breach-900k-customers-impacted/106961804">ABC News on Origin</a> and <a href="https://ia.acs.org.au/article/2026/origin-energy-reveals-full-bank-account-numbers-exposed.html">Information Age on its bank and ID counts</a>, <a href="https://ia.acs.org.au/article/2026/quest-breach-included-thousands-of-credit-card-cvvs.html">Information Age on Quest</a> and <a href="https://www.helpnetsecurity.com/2026/11/27/flight-centre-travel-group-data-breach-booking-system/">Help Net Security on Flight Centre</a>.</li>
       <li><a href="https://www.abc.net.au/news/2026-12-04/woolworths-database-hacked-cyber-criminals/107463078">ABC News on Woolworths</a> and <a href="https://www.abc.net.au/news/2026-12-08/australia-post-hack-exposes-data-of-5-million-australians/107477284">on Australia Post</a>.</li>
       <li><a href="https://www.abs.gov.au/media-centre/media-releases/australias-population-grows-14-march-2026">ABS: Australia&#39;s population at 31 March 2026</a>.</li>
     </ul>
 
     <aside class="callout no-glossary" id="discuss" data-linkable data-discuss>
       <p class="callout-title">Discuss this post</p>
-      <p>Questions, corrections and “this helped” are all welcome. <a href="https://github.com/search?type=discussions&amp;q=repo%3Anewhoggy%2Fbitwise-blog+%22https%3A%2F%2Fbitwise.john-ky.io%2Fdocs%2Faustralian-data-breaches.html%22">Find this post’s thread on GitHub Discussions</a>, or <a href="https://github.com/newhoggy/bitwise-blog/discussions/new?category=general&amp;title=How+bad+were+Australia%27s+data+breaches%3F&amp;body=About+https%3A%2F%2Fbitwise.john-ky.io%2Fdocs%2Faustralian-data-breaches.html%0A%0A">start it</a> if there is none yet. Both need a GitHub account.</p>
+      <p>Questions, corrections and “this helped” are all welcome. <a href="https://github.com/search?type=discussions&amp;q=repo%3Anewhoggy%2Fbitwise-blog+%22https%3A%2F%2Fbitwise.john-ky.io%2Fdocs%2Faustralian-data-breaches.html%22">Find this post’s thread on GitHub Discussions</a>, or <a href="https://github.com/newhoggy/bitwise-blog/discussions/new?category=general&amp;title=How+bad+were+Australia%E2%80%99s+data+breaches%3F&amp;body=About+https%3A%2F%2Fbitwise.john-ky.io%2Fdocs%2Faustralian-data-breaches.html%0A%0A">start it</a> if there is none yet. Both need a GitHub account.</p>
       <p>To comment on one passage instead, <a href="?review">open the Review panel</a>.</p>
     </aside>
 
@@ -326,7 +354,7 @@
       <span><a href="../index.html">← All documents</a></span>
       <span><a href="../feed.xml">Subscribe</a></span>
       <span data-attribution>From <a href="https://bitwise.john-ky.io/">Bitwise Engineering</a> · <a href="https://github.com/newhoggy/bitwise-blog">source</a></span>
-      <span>Updated 2026-12-11</span>
+      <span>Updated 2026-12-12</span>
     </footer>
   </article>
 </main>
@@ -341,11 +369,12 @@ document.addEventListener("DOMContentLoaded", () => {
   const table = document.getElementById("breach-table");
   if (!box || !svg || !table) return;
   const NS = "http://www.w3.org/2000/svg";
-  const PER_DOT = 100000, POPULATION = 27921200;
+  const PER_DOT = 100000, POPULATION = 27921150;
   const TIERS = ["health", "id", "fin", "dob", "contact"];
   // Order of dots inside a breach: worst first, each hollow ("may have") group right after its filled one.
   const ORDER = ["health", "u-health", "id", "u-id", "fin", "u-fin", "dob", "u-dob", "contact"];
   const SHORT = { health: "Health", id: "ID numbers", fin: "Card, bank or loan", dob: "Date of birth", contact: "Contact only", unknown: "May have lost more" };
+  const SHORT_NARROW = { ...SHORT, fin: "Card/bank/loan", unknown: "May be worse" };
   const LOST = { health: "health information", id: "ID numbers", fin: "card, bank or loan details", dob: "a date of birth", contact: "contact details only" };
   const MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
   const FIRST_YEAR = 2022, FIRST_MONTH = 8; // September 2022, 0-based month
@@ -452,9 +481,17 @@ document.addEventListener("DOMContentLoaded", () => {
   };
   const serious = (b) => { const g = groups(b); return (g.health || 0) + (g.id || 0); };
   const SORTS = { people: (b) => b.people, serious, orig: (b) => (b.orig == null ? -1 : b.orig), date: (b) => -b.month };
+  /** What to print after a row's people count, so the sort order can be read off the rows. */
+  const SORT_NOTE = {
+    people: () => "",
+    serious: (b) => ` · ${short(serious(b))} health/ID`,
+    orig: (b) => (b.orig == null ? " · not on chart" : ` · score ${b.orig}`),
+    date: (b) => ` · ${monthName(b.month)}`,
+  };
 
   function layoutBreach(narrow) {
-    const L = narrow ? 76 : 160, R = narrow ? 38 : 48, avail = W - L - R - 8;
+    const noted = state.sort !== "people";
+    const L = narrow ? 76 : 160, R = (narrow ? 38 : 48) + (noted ? (narrow ? 100 : 110) : 0), avail = W - L - R - 8;
     const { h, p } = strip(maxDots, avail, [2, 3, 4, 6, 8]);
     const rowH = Math.max(h * p + 6, narrow ? 19 : 22);
     const key = SORTS[state.sort];
@@ -465,6 +502,7 @@ document.addEventListener("DOMContentLoaded", () => {
       const live = b.month <= state.upto;
       b.nameEl.textContent = narrow ? b.short : b.name;
       show(b.nameEl, L - 6, cy, live);
+      b.valEl.textContent = short(b.people) + SORT_NOTE[state.sort](b);
       show(b.valEl, L + 4 + Math.ceil(b.dots.length / h) * p + 6, cy, live);
     });
     return 6 + breaches.length * rowH + 6;
@@ -489,9 +527,10 @@ document.addEventListener("DOMContentLoaded", () => {
         if (b.month <= state.upto) { count++; people += Object.values(counted(b)).reduce((s, x) => s + x, 0); }
       }
       axisText(cx, base + 16, String(years[yi]), "bx-year", "middle");
-      axisText(cx, base + 32, count ? `${short(people)} · ${count} breach${count === 1 ? "" : "es"}` : "none yet", "bx-num", "middle");
+      axisText(cx, base + 32, count ? short(people) : "none yet", "bx-num", "middle");
+      if (count) axisText(cx, base + 46, `${count} breach${count === 1 ? "" : "es"}`, "bx-num", "middle");
     });
-    return base + 44;
+    return base + 58;
   }
 
   function layoutData(narrow) {
@@ -503,13 +542,13 @@ document.addEventListener("DOMContentLoaded", () => {
       for (const d of b.dots) members[d.key.startsWith("u-") ? "unknown" : d.key].push(d);
       if (b.month <= state.upto) for (const [k, n] of Object.entries(counted(b))) people[k.startsWith("u-") ? "unknown" : k] += n;
     }
-    const L = narrow ? 92 : 150, R = narrow ? 38 : 52, avail = W - L - R - 8;
+    const L = narrow ? 108 : 150, R = narrow ? 38 : 52, avail = W - L - R - 8, labels = narrow ? SHORT_NARROW : SHORT;
     const { h, p } = strip(Math.max(...names.map((g) => members[g].length)), avail, [4, 6, 8, 10, 12, 16, 20, 24], 8);
     const rowH = h * p + 14;
     names.forEach((g, gi) => {
       const cy = 6 + gi * rowH + rowH / 2, y0 = cy - (h * p) / 2;
       members[g].forEach((d, n) => place(d, L + 4 + Math.floor(n / h) * p + p / 2, y0 + (n % h) * p + p / 2, p));
-      axisText(L - 6, cy, SHORT[g], "", "end");
+      axisText(L - 6, cy, labels[g], "", "end");
       axisText(L + 4 + Math.ceil(Math.max(1, members[g].length) / h) * p + 6, cy, short(people[g]), "bx-num");
     });
     for (const b of breaches) { show(b.nameEl, L - 6, 0, false); show(b.valEl, L, 0, false); }
@@ -524,6 +563,7 @@ document.addEventListener("DOMContentLoaded", () => {
       b.dots.forEach((d, n) => { d.key = keys[n]; d.soft = n >= b.dots.length - soft; });
     }
     gAxis.replaceChildren();
+    for (const b of breaches) b.valEl.textContent = short(b.people);
     const narrow = W < 560;
     const H = state.view === "year" ? layoutYear(narrow) : state.view === "data" ? layoutData(narrow) : layoutBreach(narrow);
     svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
@@ -540,6 +580,10 @@ document.addEventListener("DOMContentLoaded", () => {
       d.el.style.transform = `translate(${d.x}px, ${future ? d.y - 14 : d.y}px) scale(${d.r})`;
     }
     for (const b of breaches) {
+      const live = b.month <= state.upto;
+      b.g.classList.toggle("future", !live);
+      b.g.setAttribute("tabindex", live ? "0" : "-1");
+      if (live) b.g.removeAttribute("aria-hidden"); else b.g.setAttribute("aria-hidden", "true");
       b.valEl.classList.toggle("soft", state.soft && b.firm < b.people);
       b.g.setAttribute("aria-label", `${b.name}, ${monthName(b.month)}, ${words(b.people)}: ${b.basis}`);
     }
@@ -555,13 +599,15 @@ document.addEventListener("DOMContentLoaded", () => {
     let people = 0, count = 0;
     for (const b of breaches) {
       if (b.month > state.upto) continue;
-      count++;
-      for (const [k, n] of Object.entries(counted(b))) { by[k.startsWith("u-") ? "unknown" : k] += n; people += n; }
+      const g = Object.entries(counted(b)), here = g.reduce((s, [, n]) => s + n, 0);
+      if (here) count++; // with "fade" on, a breach with no headcount has nobody left to count
+      for (const [k, n] of g) { by[k.startsWith("u-") ? "unknown" : k] += n; people += n; }
     }
     const strong = (t) => `<strong>${t}</strong>`;
     total.innerHTML = `Up to ${monthName(state.upto)}: ${strong(count)} breaches, ${strong(words(people))} people counted` +
       `${state.soft ? " (headcounts only)" : ""}, ${strong((people / POPULATION).toFixed(1))} for every Australian. ` +
       `Health ${strong(short(by.health))} · ID numbers ${strong(short(by.id))} · card, bank or loan ${strong(short(by.fin))}` +
+      ` · date of birth ${strong(short(by.dob))} · contact only ${strong(short(by.contact))}` +
       (state.unknown === "unknown" ? ` · may have lost more ${strong(short(by.unknown))}` : "") + ".";
   }
   function detail(b) {
