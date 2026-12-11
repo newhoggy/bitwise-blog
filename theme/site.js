@@ -44,6 +44,16 @@ window.BH_SITE = {
    "supersededBy": ""
   },
   {
+   "href": "docs/australian-data-breaches.html",
+   "title": "How bad were Australia&#39;s data breaches?",
+   "kind": "explainer",
+   "status": "draft",
+   "date": "2026-12-11",
+   "description": "Twenty-four breaches from 2022 to 2026, drawn as one dot per 100,000 people and coloured by the worst thing each person lost, with knobs for the assumptions that reorder them.",
+   "supersedes": "",
+   "supersededBy": ""
+  },
+  {
    "href": "docs/benchmarking-against-jq.html",
    "title": "Benchmarking against jq honestly",
    "kind": "explainer",
