@@ -119,6 +119,7 @@
 #breach-explorer .bx-value,
 #breach-explorer .bx-axis .bx-num { fill: var(--text-muted); font-family: var(--font-mono); font-size: 11px; }
 #breach-explorer .bx-name.hot { font-weight: 700; }
+#breach-explorer .bx-axis .bx-tight { font-size: 10px; }
 #breach-explorer .bx-gone { opacity: 0; }
 #breach-explorer .bx-axis .bx-year { font-weight: 600; }
 #breach-explorer .bx-svg.bx-instant * { transition: none !important; }
@@ -184,7 +185,7 @@
     <p>Each dot below is 100,000 people, about the crowd at the MCG on Grand Final day. Its colour is the worst thing those people lost, from health information down to contact details only. The two mild groups, a date of birth and contact details, are grey; colour marks health, ID numbers and card, bank or loan details. A hollow dot is a group who <em>may</em> have lost that kind of data, in a breach whose company never said how many did. The rows start sorted by size, so the longest rows are the breaches that touched the most people. Notice how little colour most of the longest ones carry.</p>
     <p>Then try these, one at a time:</p>
     <ol class="steps">
-      <li>Sort by <strong>people who lost health or ID numbers</strong>, and watch which rows climb. The number beside each row is now that count.</li>
+      <li>Sort by <strong>people who lost health or ID numbers</strong>, and watch which rows climb. The number beside each row is now that count, not the size.</li>
       <li>Keep that sort and set <strong>Where a company gave no count</strong> to <strong>Assume everyone</strong>. Most of the breaches that jump, such as Medibank and Flight Centre, scored high on the original chart.</li>
       <li>Tick <strong>Fade counts that are not people</strong>. The longest rows fade: Ticketek is a count of email addresses, Woolworths of records, and 6.1 million of Latitude&#39;s 14 million are old records.</li>
       <li>Group by <strong>Data lost</strong> to pool everyone, or by <strong>Year</strong> and press <strong>Play</strong> to watch them arrive.</li>
@@ -244,9 +245,9 @@
     <p>No: 17,539 people is less than a fifth of a dot. Each breach&#39;s dots are rounded so that they add up, which means a group smaller than about 50,000 people can round away. The detail line below the chart, and the table, keep every exact figure.</p>
 
     <h2 id="what-it-shows">What the knobs reveal</h2>
-    <p class="lead">Size and severity barely overlap. The breaches that touched the most people mostly leaked what a phone book or a loyalty card already knows.</p>
+    <p class="lead">Size does not tell you severity. The breaches that touched the most people mostly leaked what a phone book or a loyalty card already knows.</p>
     <ul>
-      <li><strong>The biggest rows are mostly the least sensitive.</strong> Ticketek (17.6 million) and Woolworths (14 million) are the longest rows, and both lost names, contact details and dates of birth. Neither count is even a count of people: one is email addresses and the other records. There are exceptions: MediSecure&#39;s 12.9 million lost health records, and 7.9 million of Latitude&#39;s 14 million lost a licence number.</li>
+      <li><strong>The biggest rows are mostly the least sensitive.</strong> Ticketek (17.6 million) and Woolworths (14 million) are two of the three longest rows, and both lost names, contact details and dates of birth. Neither count is even a count of people: one is email addresses and the other records. There are exceptions: MediSecure&#39;s 12.9 million lost health records, and 7.9 million of Latitude&#39;s 14 million lost a licence number.</li>
       <li><strong>Health records are one breach.</strong> Of about 13.4 million people whose health information was taken, 12.9 million were in MediSecure, the electronic prescription service. Group by <strong>Data lost</strong> and the health row is almost one solid block of MediSecure.</li>
       <li><strong>ID numbers are two breaches.</strong> Latitude Financial (7.9 million licence numbers) and Optus (2.1 million licence, passport or Medicare numbers) are about 10 of the 10.5 million known. MediSecure also lost its 12.9 million patients&#39; Medicare numbers, but a person is counted once, under the worst thing they lost, and that was health.</li>
       <li><strong>The gaps are as big as the knowns.</strong> About 8.2 million people are in groups that may have lost something worse, but no company counted them. Medibank alone is up to 4.6 million: Medicare numbers for its ahm customers and passport numbers for international students. Assume everyone in those groups lost it and the ID row grows from 10.5 to about 16 million. That assumption is what lifts Flight Centre and the other high scorers on the original chart.</li>
@@ -281,12 +282,12 @@
     <h2 id="how-they-got-in">How they got in</h2>
     <p class="lead">The chart says how bad each breach was for the people in it. The last column of the table says how it happened, where that is public, and the answer is mostly someone else&#39;s system or a single login.</p>
     <ul>
-      <li><strong>A third party: 9 breaches, about 43 million of the 100.9 million exposures.</strong> Ticketek&#39;s cloud platform, Latitude&#39;s vendor and Qantas&#39;s contact centre are the big ones. Mostly the supplier held the data or ran the software and was breached itself. Only Latitude is reported as a supplier used as a way in to the company.</li>
+      <li><strong>A third party: 9 breaches, about 43 million of the 100.9 million exposures.</strong> Ticketek&#39;s cloud platform, Latitude&#39;s vendor and Qantas&#39;s contact centre are the big ones. Mostly the supplier held the data or ran the software and was breached itself. Only Latitude is reported as a supplier used as a way in to the company. Medibank and Tangerine also began with a contractor&#39;s login, counted under stolen logins below.</li>
       <li><strong>A stolen login: 4 breaches, 12.4 million.</strong> Medibank, MyDeal, Tangerine and iiNet each began with one login. Medibank&#39;s came from malware on a contractor&#39;s own computer, and its VPN asked for no second factor.</li>
       <li><strong>A flaw in the company&#39;s own system: 2 breaches confirmed.</strong> Optus and Vinomofo. Three more, Pizza Hut, Prosura and youX, are the attacker&#39;s account only. Telstra was not an attack at all.</li>
       <li><strong>Unknown: 7 breaches.</strong> Medlab, Nissan, MediSecure, Outabox, Origin, Woolworths and Australia Post have no public entry point.</li>
     </ul>
-    <p>Who was behind each is rarer still. Only Medibank has an official attribution, to a Russian citizen the Australian government sanctioned in 2024. Every other group named in the news is a claim by the attacker or a guess by analysts, so the table leaves attackers out. As of 12 December 2026, Woolworths and Australia Post had not said how they were breached.</p>
+    <p>Who was behind each is rarer still. Only Medibank has an official attribution, to a Russian citizen the Australian government sanctioned in 2024. NSW Police also charged a man with blackmail over Outabox. Every other group named in the news is a claim by the attacker or a guess by analysts, so the table leaves attackers out. As of 12 December 2026, Woolworths and Australia Post had not said how they were breached.</p>
 
     <h2 id="data">The breaches</h2>
     <p>Each person appears once in the row of their breach, under the worst thing they lost. &ldquo;No count&rdquo; means the company said that kind of data was taken from some people but not how many. The last two columns say what kind of number the headline count is, and how the attackers got in where that is public. &ldquo;Claimed&rdquo; means only the attacker says so. Have I Been Pwned is a public site that lists breached email addresses.</p>
@@ -304,7 +305,7 @@
           <tr data-date="2022-10" data-people="928760" data-base="dob" data-orig="35" data-basis="people, per the OAIC"><td>Vinomofo</td><td>Oct 2022</td><td class="num">928,760</td><td class="num">–</td><td class="num">–</td><td class="num">–</td><td class="num">928,760</td><td class="num">–</td><td>People (OAIC)</td><td class="how">Own flaw (a temporary database with weak controls)</td></tr>
           <tr data-date="2022-12" data-people="132000" data-base="contact" data-orig="20" data-basis="customers, per Telstra" data-note="Unlisted names, numbers and addresses were published by a database error, not a hack."><td>Telstra</td><td>Dec 2022</td><td class="num">132,000</td><td class="num">–</td><td class="num">–</td><td class="num">–</td><td class="num">–</td><td class="num">132,000</td><td>People (company)</td><td class="how">Not an attack (two databases fell out of step)</td></tr>
           <tr data-date="2023-02" data-short="Good Guys" data-people="1825000" data-firm="325000" data-base="contact" data-maybe="dob:325000" data-orig="40" data-basis="325,000 account holders plus 1.5 million members who may have been affected" data-note="Dates of birth were held only for account holders who gave one."><td>The Good Guys</td><td>Feb 2023</td><td class="num">1.825m</td><td class="num">–</td><td class="num">–</td><td class="num">–</td><td class="num">no count</td><td class="num">1.825m</td><td>325,000 people, plus 1.5m who &ldquo;may&rdquo; be</td><td class="how">Third party (a former rewards supplier was breached)</td></tr>
-          <tr data-date="2023-03" data-short="Latitude" data-people="14000000" data-firm="7900000" data-id="7900000" data-base="dob" data-orig="70" data-basis="7.9 million licence numbers plus 6.1 million older records, for customers, past customers and applicants in Australia and New Zealand, per Latitude" data-note="About 53,000 passport numbers are among the ID numbers. The 6.1 million older records go back to 2005."><td>Latitude Financial</td><td>Mar 2023</td><td class="num">14.0m</td><td class="num">–</td><td class="num">7.9m</td><td class="num">–</td><td class="num">6.1m</td><td class="num">–</td><td>Records, with New Zealand (company)</td><td class="how">Third party (a vendor; stolen logins reported)</td></tr>
+          <tr data-date="2023-03" data-short="Latitude" data-people="14000000" data-firm="7900000" data-id="7900000" data-base="dob" data-orig="70" data-basis="7.9 million licence numbers plus 6.1 million older records, for customers, past customers and applicants in Australia and New Zealand, per Latitude" data-note="About 53,000 passport numbers are among the ID numbers. The 6.1 million older records go back to 2005. Income and expense data for about 900,000 loan applications was also taken, including about 308,000 bank account numbers and 143,000 card numbers; those are not counted separately here."><td>Latitude Financial</td><td>Mar 2023</td><td class="num">14.0m</td><td class="num">–</td><td class="num">7.9m</td><td class="num">–</td><td class="num">6.1m</td><td class="num">–</td><td>Records, with New Zealand (company)</td><td class="how">Third party (a vendor; stolen logins reported)</td></tr>
           <tr data-date="2023-04" data-short="Tas Educ." data-people="150000" data-firm="0" data-base="contact" data-maybe="fin:150000" data-basis="people and businesses notified, per the Tasmanian Government" data-note="Not on the original chart. Names, addresses, invoices and bank statements; bank account numbers for an unknown number of people and businesses."><td>Tasmanian Education Dept</td><td>Apr 2023</td><td class="num">150,000</td><td class="num">–</td><td class="num">–</td><td class="num">no count</td><td class="num">–</td><td class="num">150,000</td><td>People and businesses notified</td><td class="how">Third party (a flaw in a vendor&#39;s file-transfer software)</td></tr>
           <tr data-date="2023-09" data-people="836000" data-firm="0" data-base="dob" data-orig="30" data-basis="unique email addresses, per Have I Been Pwned"><td>Dymocks</td><td>Sep 2023</td><td class="num">836,000</td><td class="num">–</td><td class="num">–</td><td class="num">–</td><td class="num">836,000</td><td class="num">–</td><td>Email addresses (Have I Been Pwned)</td><td class="how">Third party (an external data partner)</td></tr>
           <tr data-date="2023-09" data-people="193000" data-base="contact" data-orig="40" data-basis="customers, per Pizza Hut Australia" data-note="Card numbers were masked, so they count as contact details."><td>Pizza Hut</td><td>Sep 2023</td><td class="num">193,000</td><td class="num">–</td><td class="num">–</td><td class="num">–</td><td class="num">–</td><td class="num">193,000</td><td>People (company)</td><td class="how">Own flaw, claimed (a misconfigured cloud server, per the attacker)</td></tr>
@@ -318,7 +319,7 @@
           <tr data-date="2026-01" data-short="Prosura" data-people="300000" data-firm="0" data-base="contact" data-maybe="id:300000" data-basis="up to 300,000 people, per press reports; Prosura gave no count" data-note="Not on the original chart. Claims data, which may include driver licences and images of them. Prosura trades as Hiccup."><td>Prosura</td><td>Jan 2026</td><td class="num">300,000</td><td class="num">–</td><td class="num">no count</td><td class="num">–</td><td class="num">–</td><td class="num">300,000</td><td>&ldquo;Up to&rdquo; (press reports)</td><td class="how">Own flaw, claimed (a vulnerability, per the attacker)</td></tr>
           <tr data-date="2026-02" data-people="444538" data-firm="0" data-id="229236" data-base="fin" data-basis="the attacker&#39;s figure; youX confirmed a breach but gave no count" data-note="Not on the original chart. Loan applications; the ID numbers are the attacker&#39;s count of driver licences."><td>youX</td><td>Feb 2026</td><td class="num">444,538</td><td class="num">–</td><td class="num">229,236</td><td class="num">215,302</td><td class="num">–</td><td class="num">–</td><td>The attacker&#39;s claim</td><td class="how">Own flaw, claimed (an exposed database, per the attacker)</td></tr>
           <tr data-date="2026-06" data-people="280000" data-firm="0" data-base="contact" data-maybe="health:280000" data-basis="people notified, a wider group than those affected, per Australian Clinical Labs" data-note="Not on the original chart. Some health information, mostly about skin cancer checks."><td>SunDoctors</td><td>Jun 2026</td><td class="num">280,000</td><td class="num">no count</td><td class="num">–</td><td class="num">–</td><td class="num">–</td><td class="num">280,000</td><td>People notified, a wider group</td><td class="how">Third party (an external IT provider)</td></tr>
-          <tr data-date="2026-07" data-short="Origin" data-people="900000" data-id="100" data-fin="60" data-base="dob" data-orig="75" data-basis="current and former customers, per Origin" data-note="Full bank account numbers for about 60 people and ID document numbers for about 100, in Origin&#39;s later update."><td>Origin Energy</td><td>Jul 2026</td><td class="num">900,000</td><td class="num">–</td><td class="num">about 100</td><td class="num">about 60</td><td class="num">899,840</td><td class="num">–</td><td>People (company)</td><td class="how">Unknown</td></tr>
+          <tr data-date="2026-07" data-short="Origin" data-people="900000" data-id="100" data-fin="60" data-base="dob" data-orig="75" data-basis="current and former customers, per Origin" data-note="Full bank account numbers for about 60 people and ID document numbers for about 100, in Origin&#39;s later update. About 15,000 government concession numbers were also taken, which are not counted as ID here."><td>Origin Energy</td><td>Jul 2026</td><td class="num">900,000</td><td class="num">–</td><td class="num">about 100</td><td class="num">about 60</td><td class="num">899,840</td><td class="num">–</td><td>People (company)</td><td class="how">Unknown</td></tr>
           <tr data-date="2026-08" data-short="Quest" data-people="1991613" data-id="104268" data-fin="344466" data-base="contact" data-orig="75" data-basis="customers, per Quest" data-note="Card numbers are 297,739 without their CVV and 46,727 with it."><td>Quest Apartment Hotels</td><td>Aug 2026</td><td class="num">1,991,613</td><td class="num">–</td><td class="num">104,268</td><td class="num">344,466</td><td class="num">–</td><td class="num">1.54m</td><td>People (company)</td><td class="how">Third party (a flaw in a vendor&#39;s software)</td></tr>
           <tr data-date="2026-11" data-short="Flight C." data-people="500000" data-firm="0" data-base="contact" data-maybe="health:500000 id:500000 dob:500000" data-orig="80" data-basis="names, per media reports; Flight Centre gave no number" data-note="Flight Centre said a very small percentage of records held passport details, birth dates or, rarely, health information."><td>Flight Centre</td><td>Nov 2026</td><td class="num">500,000</td><td class="num">no count</td><td class="num">no count</td><td class="num">–</td><td class="num">no count</td><td class="num">500,000</td><td>Media reports</td><td class="how">Third party (a booking platform)</td></tr>
           <tr data-date="2026-12" data-people="14000000" data-firm="0" data-base="dob" data-orig="35" data-basis="Everyday Rewards records, per Woolworths, which was still counting people"><td>Woolworths</td><td>Dec 2026</td><td class="num">14.0m</td><td class="num">–</td><td class="num">–</td><td class="num">–</td><td class="num">14.0m</td><td class="num">–</td><td>Records (company)</td><td class="how">Unknown</td></tr>
@@ -326,7 +327,7 @@
         </tbody>
       </table>
     </div>
-    <p>The original chart&#39;s scores, which the explorer can sort by, were read off its picture by eye. Outabox, youX and SunDoctors were not on it.</p>
+    <p>The original chart&#39;s scores, which the explorer can sort by, were read off its picture by eye. Five breaches were not on it: Outabox, youX, SunDoctors, Prosura and the Tasmanian Education Department.</p>
 
     <h2 id="reading-the-next-one">Reading the next headline</h2>
     <p class="lead">So how bad were they? Mostly mild, with a few that were very bad for a few million people, and no way to tell which from the headline number.</p>
@@ -494,17 +495,17 @@ document.addEventListener("DOMContentLoaded", () => {
   };
   const serious = (b) => { const g = groups(b); return (g.health || 0) + (g.id || 0); };
   const SORTS = { people: (b) => b.people, serious, orig: (b) => (b.orig == null ? -1 : b.orig), date: (b) => -b.month };
-  /** What to print after a row's people count, so the sort order can be read off the rows. */
+  /** What to print beside a row when it is not sorted by people: the number it is sorted by, and only that. */
   const SORT_NOTE = {
     people: () => "",
-    serious: (b) => ` · ${short(serious(b))} health/ID`,
-    orig: (b) => (b.orig == null ? " · not on chart" : ` · score ${b.orig}`),
-    date: (b) => ` · ${monthName(b.month)}`,
+    serious: (b, narrow) => short(serious(b)) + (narrow ? "" : " health/ID"),
+    orig: (b, narrow) => (b.orig == null ? (narrow ? "n/a" : "not on chart") : (narrow ? "" : "score ") + b.orig),
+    date: (b, narrow) => (narrow ? monthName(b.month).replace(/ 20/, " ") : monthName(b.month)),
   };
 
   function layoutBreach(narrow) {
     const noted = state.sort !== "people";
-    const L = narrow ? 76 : 160, R = (narrow ? 38 : 48) + (noted ? (narrow ? 100 : 110) : 0), avail = W - L - R - 8;
+    const L = narrow ? 76 : 160, R = noted ? (narrow ? 58 : 116) : narrow ? 38 : 48, avail = W - L - R - 8;
     const { h, p } = strip(maxDots, avail, [2, 3, 4, 6, 8]);
     const rowH = Math.max(h * p + 6, narrow ? 19 : 22);
     const key = SORTS[state.sort];
@@ -515,7 +516,7 @@ document.addEventListener("DOMContentLoaded", () => {
       const live = b.month <= state.upto;
       b.nameEl.textContent = narrow ? b.short : b.name;
       show(b.nameEl, L - 6, cy, live);
-      b.valEl.textContent = short(b.people) + SORT_NOTE[state.sort](b);
+      b.valEl.textContent = noted ? SORT_NOTE[state.sort](b, narrow) : short(b.people);
       show(b.valEl, L + 4 + Math.ceil(b.dots.length / h) * p + 6, cy, live);
     });
     return 6 + breaches.length * rowH + 6;
@@ -540,8 +541,9 @@ document.addEventListener("DOMContentLoaded", () => {
         if (b.month <= state.upto) { count++; people += Object.values(counted(b)).reduce((s, x) => s + x, 0); }
       }
       axisText(cx, base + 16, String(years[yi]), "bx-year", "middle");
-      axisText(cx, base + 32, count ? short(people) : "none yet", "bx-num", "middle");
-      if (count) axisText(cx, base + 46, `${count} breach${count === 1 ? "" : "es"}`, "bx-num", "middle");
+      const tight = narrow ? " bx-tight" : "";
+      axisText(cx, base + 32, count ? short(people) : "none yet", "bx-num" + tight, "middle");
+      if (count) axisText(cx, base + 46, `${count} breach${count === 1 ? "" : "es"}`, "bx-num" + tight, "middle");
     });
     return base + 58;
   }
