@@ -137,6 +137,20 @@
   #breach-explorer { display: none; }
   .bx-nojs { display: block; }
 }
+/* The size-against-severity scatter (#severity-scatter): a static figure walked through by a stepper. */
+#severity-scatter .sc-grid { stroke: var(--border); stroke-width: 1; }
+#severity-scatter .sc-lead { stroke: var(--border-strong); stroke-width: 1; }
+#severity-scatter .sc-tick, #severity-scatter .sc-axis { font-size: 12px; }
+#severity-scatter .sc-name { fill: var(--text); }
+#severity-scatter .sc-dot { fill: var(--text-muted); stroke: var(--surface); stroke-width: 1; }
+#severity-scatter .sc-whisk { stroke: var(--text-muted); stroke-width: 1.5; stroke-dasharray: 3 3; }
+#severity-scatter .sc-cap { fill: var(--surface); stroke: var(--text-muted); stroke-width: 1.5; }
+#severity-scatter .sc-iso path { fill: none; stroke: var(--border-strong); stroke-width: 1.5; }
+#severity-scatter .sc-front { fill: none; stroke: var(--accent); stroke-width: 2.5; stroke-dasharray: 7 4; opacity: 0; }
+#severity-scatter .sc-front.is-lit { opacity: 1; }
+#severity-scatter .sc-pt.is-lit .sc-dot { fill: var(--accent); }
+#severity-scatter .sc-wh.is-lit .sc-whisk, #severity-scatter .sc-wh.is-lit .sc-cap, #severity-scatter .sc-iso.is-lit path { stroke: var(--accent); }
+
 #breach-table td:not(:first-child),
 #breach-table th:not(:first-child) { white-space: nowrap; }
 #breach-table td.how { white-space: normal; min-width: 17rem; }
@@ -155,7 +169,7 @@
         <div><dt>Status</dt><dd><span class="badge draft">draft</span></dd></div>
         <div><dt>Updated</dt><dd><time datetime="2026-12-12">2026-12-12</time></dd></div>
         <div><dt>Authors</dt><dd>John Ky</dd></div>
-        <div><dt>Reading time</dt><dd>13 min</dd></div>
+        <div><dt>Reading time</dt><dd>17 min</dd></div>
         <div><dt>Tags</dt><dd>security, data visualisation, privacy</dd></div>
       </dl>
     </header>
@@ -254,6 +268,68 @@
       <li><strong>2024 was the worst year by people, and 2026 by breaches.</strong> Play the timeline: 2024 adds 31.8 million, almost all of it Ticketek and MediSecure. 2026 has eight breaches, more than any other year, for 23.4 million. 2022 has six, but the list starts in September, so it is four months against twelve.</li>
     </ul>
     <p>The total of about 100 million is not 100 million different people. Nothing here removes duplicates across breaches, and with 27.9 million Australians most people must appear more than once.<span class="sidenote">The Australian Bureau of Statistics put the population at 27.9 million on 31 March 2026.</span> The total is a count of exposures, which is why the readout divides it by the population: 3.6 exposures for every Australian.<span class="sidenote">Latitude and Nissan also count New Zealanders, so the figure runs slightly high.</span></p>
+
+    <h3 id="size-against-severity">Size against severity</h3>
+    <p>The explorer ranks by one number at a time, but a breach can be big and mild or small and severe, and a single sort hides which. Plot both: how many people were in the breach across, and what share of them lost health information or an ID number up.</p>
+
+    <figure class="diagram wide" id="severity-scatter">
+      <svg viewBox="-16 -16 804 418" role="img" aria-label="Scatter chart of the 26 breaches. Across: people in the breach, on a log scale from 60,000 to 30 million. Up: the share of them who lost health information or an ID number, from 0 to 100 percent. Seventeen breaches sit at 0 percent, five have a range, and MediSecure is at 100 percent.">
+        <line class="sc-grid" x1="70" x2="690" y1="330" y2="330"/><text class="label sc-tick" x="62" y="330" text-anchor="end">0%</text>
+        <line class="sc-grid" x1="70" x2="690" y1="256" y2="256"/><text class="label sc-tick" x="62" y="256" text-anchor="end">25%</text>
+        <line class="sc-grid" x1="70" x2="690" y1="182" y2="182"/><text class="label sc-tick" x="62" y="182" text-anchor="end">50%</text>
+        <line class="sc-grid" x1="70" x2="690" y1="108" y2="108"/><text class="label sc-tick" x="62" y="108" text-anchor="end">75%</text>
+        <line class="sc-grid" x1="70" x2="690" y1="34" y2="34"/><text class="label sc-tick" x="62" y="34" text-anchor="end">100%</text>
+        <line class="sc-grid" x1="121" x2="121" y1="330" y2="335"/><text class="label sc-tick" x="121" y="348" text-anchor="middle">100k</text>
+        <line class="sc-grid" x1="350.7" x2="350.7" y1="330" y2="335"/><text class="label sc-tick" x="350.7" y="348" text-anchor="middle">1m</text>
+        <line class="sc-grid" x1="580.4" x2="580.4" y1="330" y2="335"/><text class="label sc-tick" x="580.4" y="348" text-anchor="middle">10m</text>
+        <text class="label sc-axis" x="380" y="372" text-anchor="middle">People in the breach (log scale)</text>
+        <text class="label sc-axis" transform="translate(-8 182) rotate(-90)" text-anchor="middle">Share who lost health or an ID number</text>
+        <g class="sc-iso" data-id="iso-1m"><path d="M350.7 34 L357.7 54.2 L364.8 73.1 L371.9 90.7 L379 107.1 L386 122.3 L393.1 136.5 L400.2 149.7 L407.2 162.1 L414.3 173.6 L421.4 184.3 L428.4 194.2 L435.5 203.5 L442.6 212.2 L449.6 220.2 L456.7 227.7 L463.8 234.7 L470.9 241.3 L477.9 247.3 L485 253 L492.1 258.2 L499.1 263.2 L506.2 267.7 L513.3 272 L520.3 276 L527.4 279.7 L534.5 283.1 L541.5 286.3 L548.6 289.3 L555.7 292.1 L562.8 294.7 L569.8 297.1 L576.9 299.3 L584 301.4 L591 303.4 L598.1 305.2 L605.2 306.9 L612.2 308.5 L619.3 310 L626.4 311.3 L633.4 312.6 L640.5 313.8 L647.6 314.9 L654.7 315.9 L661.7 316.9 L668.8 317.8 L675.9 318.6 L682.9 319.4 L690 320.1"/><text class="label" x="698" y="320.1">1 million</text></g>
+        <g class="sc-iso" data-id="iso-5m"><path d="M511.2 34 L515 44.8 L518.7 55.3 L522.4 65.4 L526.1 75.1 L529.9 84.4 L533.6 93.4 L537.3 102.1 L541 110.4 L544.8 118.5 L548.5 126.2 L552.2 133.7 L555.9 140.9 L559.7 147.8 L563.4 154.5 L567.1 160.9 L570.8 167.1 L574.6 173.1 L578.3 178.8 L582 184.4 L585.7 189.7 L589.5 194.8 L593.2 199.8 L596.9 204.6 L600.6 209.2 L604.3 213.6 L608.1 217.9 L611.8 222 L615.5 225.9 L619.2 229.7 L623 233.4 L626.7 236.9 L630.4 240.4 L634.1 243.6 L637.9 246.8 L641.6 249.9 L645.3 252.8 L649 255.6 L652.8 258.3 L656.5 261 L660.2 263.5 L663.9 265.9 L667.7 268.3 L671.4 270.5 L675.1 272.7 L678.8 274.8 L682.6 276.8 L686.3 278.8 L690 280.7"/><text class="label" x="698" y="280.7">5 million</text></g>
+        <g class="sc-iso" data-id="iso-10m"><path d="M580.4 34 L582.7 40.7 L585 47.2 L587.2 53.6 L589.5 59.9 L591.8 66 L594.1 72 L596.4 77.8 L598.7 83.5 L600.9 89.1 L603.2 94.6 L605.5 99.9 L607.8 105.1 L610.1 110.2 L612.4 115.2 L614.6 120 L616.9 124.8 L619.2 129.4 L621.5 133.9 L623.8 138.4 L626.1 142.7 L628.3 147 L630.6 151.1 L632.9 155.1 L635.2 159.1 L637.5 163 L639.8 166.8 L642 170.4 L644.3 174.1 L646.6 177.6 L648.9 181 L651.2 184.4 L653.5 187.7 L655.7 190.9 L658 194.1 L660.3 197.1 L662.6 200.1 L664.9 203.1 L667.2 206 L669.4 208.8 L671.7 211.5 L674 214.2 L676.3 216.8 L678.6 219.4 L680.9 221.9 L683.1 224.3 L685.4 226.7 L687.7 229 L690 231.3"/><text class="label" x="698" y="231.3">10 million</text></g>
+        <path class="sc-front" data-id="frontier" d="M605.8 34 V163 H614 V330 H636.8"/>
+        <g class="sc-wh" data-id="w-medibank"><title>Medibank: 9.7 million people, 5% to 52% lost health or an ID number</title><line class="sc-whisk" x1="577.4" y1="315.4" x2="577.4" y2="175"/><circle class="sc-cap" cx="577.4" cy="175" r="4"/><text class="label sc-name" x="567.4" y="175" text-anchor="end">Medibank</text></g>
+        <g class="sc-wh" data-id="w-outabox"><title>Outabox: 1 million people, 0% to 100% lost health or an ID number</title><line class="sc-whisk" x1="350.7" y1="330" x2="350.7" y2="34"/><circle class="sc-cap" cx="350.7" cy="34" r="4"/><text class="label sc-name" x="350.7" y="22" text-anchor="middle">Outabox</text></g>
+        <g class="sc-wh" data-id="w-flight-centre"><title>Flight Centre: 500,000 people, 0% to 100% lost health or an ID number</title><line class="sc-whisk" x1="281.5" y1="330" x2="281.5" y2="34"/><circle class="sc-cap" cx="281.5" cy="34" r="4"/><text class="label sc-name" x="281.5" y="22" text-anchor="middle">Flight Centre</text></g>
+        <g class="sc-wh" data-id="w-prosura"><title>Prosura: 300,000 people, 0% to 100% lost health or an ID number</title><line class="sc-whisk" x1="230.6" y1="330" x2="230.6" y2="34"/><circle class="sc-cap" cx="230.6" cy="34" r="4"/><text class="label sc-name" x="233.6" y="22" text-anchor="end">Prosura, SunDoctors</text></g>
+        <g class="sc-wh" data-id="w-sundoctors"><title>SunDoctors: 280,000 people, 0% to 100% lost health or an ID number</title><line class="sc-whisk" x1="223.7" y1="330" x2="223.7" y2="34"/><circle class="sc-cap" cx="223.7" cy="34" r="4"/></g>
+        <g class="sc-pt" data-id="p-ticketek"><title>Ticketek: 17.6 million people, 0% lost health or an ID number</title><circle class="sc-dot" cx="636.8" cy="330" r="4.5"/><line class="sc-lead" x1="636.8" x2="636.8" y1="337" y2="347"/><text class="label sc-name" x="632.8" y="360" text-anchor="start">Ticketek</text></g>
+        <g class="sc-pt" data-id="p-latitude"><title>Latitude Financial: 14 million people, 56% lost health or an ID number</title><circle class="sc-dot" cx="614" cy="163" r="4.5"/><text class="label sc-name" x="600" y="146" text-anchor="end">Latitude</text></g>
+        <g class="sc-pt" data-id="p-woolworths"><title>Woolworths: 14 million people, 0% lost health or an ID number</title><circle class="sc-dot" cx="614" cy="330" r="4.5"/><line class="sc-lead" x1="614" x2="614" y1="337" y2="347"/><text class="label sc-name" x="618" y="360" text-anchor="end">Woolworths</text></g>
+        <g class="sc-pt" data-id="p-medisecure"><title>MediSecure: 12.9 million people, 100% lost health or an ID number</title><circle class="sc-dot" cx="605.8" cy="34" r="4.5"/><text class="label sc-name" x="595.8" y="34" text-anchor="end">MediSecure</text></g>
+        <g class="sc-pt" data-id="p-medibank"><title>Medibank: 9.7 million people, 5% to 52% lost health or an ID number</title><circle class="sc-dot" cx="577.4" cy="315.4" r="4.5"/></g>
+        <g class="sc-pt" data-id="p-optus"><title>Optus: 9.5 million people, 22% lost health or an ID number</title><circle class="sc-dot" cx="575.3" cy="264.6" r="4.5"/><text class="label sc-name" x="565.3" y="264.6" text-anchor="end">Optus</text></g>
+        <g class="sc-pt" data-id="p-qantas"><title>Qantas: 5.7 million people, 0% lost health or an ID number</title><circle class="sc-dot" cx="524.3" cy="330" r="4.5"/></g>
+        <g class="sc-pt" data-id="p-australia-post"><title>Australia Post: 5 million people, 0% lost health or an ID number</title><circle class="sc-dot" cx="511.2" cy="330" r="4.5"/></g>
+        <g class="sc-pt" data-id="p-mydeal"><title>MyDeal: 2.2 million people, 0% lost health or an ID number</title><circle class="sc-dot" cx="429.3" cy="330" r="4.5"/></g>
+        <g class="sc-pt" data-id="p-quest"><title>Quest Apartment Hotels: 2 million people, 5.2% lost health or an ID number</title><circle class="sc-dot" cx="419.4" cy="314.5" r="4.5"/></g>
+        <g class="sc-pt" data-id="p-the-good-guys"><title>The Good Guys: 1.8 million people, 0% lost health or an ID number</title><circle class="sc-dot" cx="410.7" cy="330" r="4.5"/></g>
+        <g class="sc-pt" data-id="p-outabox"><title>Outabox: 1 million people, 0% to 100% lost health or an ID number</title><circle class="sc-dot" cx="350.7" cy="330" r="4.5"/></g>
+        <g class="sc-pt" data-id="p-vinomofo"><title>Vinomofo: 929,000 people, 0% lost health or an ID number</title><circle class="sc-dot" cx="343.3" cy="330" r="4.5"/></g>
+        <g class="sc-pt" data-id="p-origin-energy"><title>Origin Energy: 900,000 people, 0.0% lost health or an ID number</title><circle class="sc-dot" cx="340.2" cy="330" r="4.5"/></g>
+        <g class="sc-pt" data-id="p-dymocks"><title>Dymocks: 836,000 people, 0% lost health or an ID number</title><circle class="sc-dot" cx="332.8" cy="330" r="4.5"/></g>
+        <g class="sc-pt" data-id="p-flight-centre"><title>Flight Centre: 500,000 people, 0% to 100% lost health or an ID number</title><circle class="sc-dot" cx="281.5" cy="330" r="4.5"/></g>
+        <g class="sc-pt" data-id="p-youx"><title>youX: 445,000 people, 52% lost health or an ID number</title><circle class="sc-dot" cx="269.8" cy="177.4" r="4.5"/><text class="label sc-name" x="285.8" y="177.4" text-anchor="start">youX</text></g>
+        <g class="sc-pt" data-id="p-prosura"><title>Prosura: 300,000 people, 0% to 100% lost health or an ID number</title><circle class="sc-dot" cx="230.6" cy="330" r="4.5"/></g>
+        <g class="sc-pt" data-id="p-iinet"><title>iiNet: 280,000 people, 0% lost health or an ID number</title><circle class="sc-dot" cx="223.7" cy="330" r="4.5"/></g>
+        <g class="sc-pt" data-id="p-sundoctors"><title>SunDoctors: 280,000 people, 0% to 100% lost health or an ID number</title><circle class="sc-dot" cx="223.7" cy="330" r="4.5"/></g>
+        <g class="sc-pt" data-id="p-tangerine"><title>Tangerine: 232,000 people, 0% lost health or an ID number</title><circle class="sc-dot" cx="204.9" cy="330" r="4.5"/></g>
+        <g class="sc-pt" data-id="p-medlab"><title>Medlab Pathology: 223,000 people, 66% lost health or an ID number</title><circle class="sc-dot" cx="201" cy="136" r="4.5"/><text class="label sc-name" x="191" y="136" text-anchor="end">Medlab</text></g>
+        <g class="sc-pt" data-id="p-pizza-hut"><title>Pizza Hut: 193,000 people, 0% lost health or an ID number</title><circle class="sc-dot" cx="186.6" cy="330" r="4.5"/></g>
+        <g class="sc-pt" data-id="p-tasmania"><title>Tasmanian Education Dept: 150,000 people, 0% lost health or an ID number</title><circle class="sc-dot" cx="161.4" cy="330" r="4.5"/></g>
+        <g class="sc-pt" data-id="p-telstra"><title>Telstra: 132,000 people, 0% lost health or an ID number</title><circle class="sc-dot" cx="148.7" cy="330" r="4.5"/></g>
+        <g class="sc-pt" data-id="p-nissan"><title>Nissan Oceania: 100,000 people, 10% lost health or an ID number</title><circle class="sc-dot" cx="121" cy="300.4" r="4.5"/></g>
+      </svg>
+      <figcaption>Most of the breaches lie along the floor, and only MediSecure reaches the top. A dot is the &ldquo;assume nobody&rdquo; value; a dashed line runs to a hollow dot for &ldquo;assume everyone&rdquo;. The grey curves join breaches in which the same number of people lost health or an ID number. Prosura and SunDoctors, 20,000 people apart, almost coincide, and iiNet sits under SunDoctors.</figcaption>
+    </figure>
+<bh-stepper for="severity-scatter">
+      <bh-step highlight="p-mydeal p-vinomofo p-telstra p-the-good-guys p-tasmania p-dymocks p-pizza-hut p-tangerine p-outabox p-ticketek p-qantas p-iinet p-prosura p-sundoctors p-flight-centre p-woolworths p-australia-post"><p><strong>Start with the floor.</strong> Where a company gave no count, assume nobody lost health or an ID number, and 17 of the 26 breaches sit at exactly 0%. Woolworths, Ticketek and Qantas are among them, so size alone says nothing about them. Origin Energy is a hair above: about 100 ID documents among 900,000 people.</p></bh-step>
+      <bh-step highlight="w-medibank w-outabox w-prosura w-sundoctors w-flight-centre"><p><strong>Then the doubt.</strong> Five companies gave no count for a group that may have lost health or ID numbers. Each gets a dashed line from the &ldquo;assume nobody&rdquo; dot up to a hollow &ldquo;assume everyone&rdquo; dot. Four span the whole axis, from 0% to 100%, and Medibank runs from 4.9% to 52%. Where a breach sits is a range, not a measurement.</p></bh-step>
+      <bh-step highlight="iso-1m iso-5m iso-10m p-optus p-latitude p-medisecure"><p><strong>Now a count.</strong> Size times share is the number of people who lost health or an ID number, and it is the same everywhere along each curve. The curves bend because the horizontal axis is a log scale. Optus (2.1 million) lies between the 1 and 5 million curves, Latitude (7.9 million) between 5 and 10, and only MediSecure (12.9 million) is past 10.</p></bh-step>
+      <bh-step highlight="frontier p-medisecure p-latitude p-ticketek"><p><strong>The frontier.</strong> A breach is on it when no other is at least as big and at least as severe. MediSecure, Latitude and Ticketek are. Ticketek is there only because it is the biggest, and its 17.6 million are email addresses, not people. Count only firm headcounts and MediSecure beats every other breach on both axes.</p></bh-step>
+    </bh-stepper>
+
+    <p>The vertical axis counts health and ID numbers only. A card, bank or loan record can be replaced and a medical history cannot, so counting them would lift Nissan and youX to 100%, level with <span data-ref="severity-scatter:p-medisecure">MediSecure</span>. It also keeps the curves honest: they use the same numerator as the axis, so every breach on one curve lost the same number of people.</p>
 
     <h2 id="method">How each person was classified</h2>
     <p class="lead">Every breach becomes a list of people, each in one of five groups by the worst thing they lost. Five rules do the sorting, and each can move a breach a long way.</p>
