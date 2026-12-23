@@ -24,6 +24,16 @@ window.BH_SITE = {
    "example": true
   },
   {
+   "href": "docs/announcing-jiraiya.html",
+   "title": "Announcing jiraiya 0.2",
+   "kind": "explainer",
+   "status": "accepted",
+   "date": "2026-12-23",
+   "description": "jiraiya is a command line and MCP server for Jira and Confluence that lets you, or an agent, edit them as Markdown. What it is for, what is new since it left omni-dev, and when to use something else.",
+   "supersedes": "",
+   "supersededBy": ""
+  },
+  {
    "href": "docs/announcing-patchcov.html",
    "title": "Announcing patchcov",
    "kind": "explainer",

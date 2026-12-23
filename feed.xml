@@ -6,9 +6,25 @@
   <subtitle>A software engineering blog on compression, distributed systems, AI workflows, writing and communication, written as interactive pages.</subtitle>
   <link rel="alternate" type="text/html" href="https://bitwise.john-ky.io/"/>
   <link rel="self" type="application/atom+xml" href="https://bitwise.john-ky.io/feed.xml"/>
-  <updated>2026-11-26T00:00:00Z</updated>
+  <updated>2026-12-23T00:00:00Z</updated>
   <author><name>Bitwise Engineering</name></author>
   <generator>beautiful-html</generator>
+  <entry>
+    <id>https://bitwise.john-ky.io/docs/announcing-jiraiya.html</id>
+    <title>Announcing jiraiya 0.2</title>
+    <link rel="alternate" type="text/html" href="https://bitwise.john-ky.io/docs/announcing-jiraiya.html"/>
+    <published>2026-12-23T00:00:00Z</published>
+    <updated>2026-12-23T00:00:00Z</updated>
+    <author><name>John Ky</name></author>
+    <category term="ai workflows"/>
+    <category term="jira"/>
+    <category term="confluence"/>
+    <category term="mcp"/>
+    <category term="agents"/>
+    <category term="markdown"/>
+    <category term="rust"/>
+    <summary>jiraiya is a command line and MCP server for Jira and Confluence that lets you, or an agent, edit them as Markdown. What it is for, what is new since it left omni-dev, and when to use something else.</summary>
+  </entry>
   <entry>
     <id>https://bitwise.john-ky.io/docs/benchmarking-against-jq.html</id>
     <title>Benchmarking against jq honestly</title>

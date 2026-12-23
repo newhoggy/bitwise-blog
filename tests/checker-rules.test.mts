@@ -24,12 +24,13 @@ const source = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const FIXTURES = path.join(source, "tests/fixtures/checker-rules");
 
 // The host page: any public page whose first visual comes before the fragment, so injecting a
-// figure at the end of the article cannot change which visual its social card shows.
+// figure at the end of the article cannot change which visual its social card shows. It also has
+// a stepper, a sequence and tabs, which feed-full-with-interactives expects to be reported.
 const hostFile = fs.readdirSync(path.join(source, "docs")).filter((f) => f.endsWith(".html") && !f.endsWith(".private.html")).find((f) => {
   const html = fs.readFileSync(path.join(source, "docs", f), "utf8");
-  return f !== "glossary.html" && !html.includes('id="sealed-payload"') && html.includes("</article>") && /<figure\b[^>]*>(?:(?!<\/figure>)[\s\S])*?<svg\b/.test(html);
+  return f !== "glossary.html" && ["<bh-sequence", "<bh-stepper", "<bh-tabs"].every((tag) => html.includes(tag)) && !html.includes('id="sealed-payload"') && html.includes("</article>") && /<figure\b[^>]*>(?:(?!<\/figure>)[\s\S])*?<svg\b/.test(html);
 });
-assert.ok(hostFile, "no public page has a figure with an svg to host the fixtures");
+assert.ok(hostFile, "no public page has a figure with an svg, a sequence, a stepper and tabs to host the fixtures");
 const HOST = "docs/" + hostFile;
 
 /**
