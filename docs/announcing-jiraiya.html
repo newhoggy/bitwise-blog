@@ -54,6 +54,9 @@
       .bh-hero .jr-hero { grid-template-columns: minmax(0, 1fr); gap: var(--space-3); }
       .bh-hero .jr-mascot { width: 112px; grid-row: 1; }
     }
+    #feature-matrix td.good { background: var(--ok-soft); }
+    #feature-matrix td.mild { background: var(--warn-soft); }
+    #feature-matrix td.bad { background: var(--danger-soft); }
   </style>
 </head>
 <body data-home="../index.html">
@@ -73,7 +76,7 @@
         <div><dt>Status</dt><dd><span class="badge accepted">accepted</span></dd></div>
         <div><dt>Updated</dt><dd><time datetime="2026-12-23">2026-12-23</time></dd></div>
         <div><dt>Authors</dt><dd>John Ky</dd></div>
-        <div><dt>Reading time</dt><dd>5 min</dd></div>
+        <div><dt>Reading time</dt><dd>6 min</dd></div>
         <div><dt>Tags</dt><dd>ai workflows, jira, confluence, mcp, agents, markdown, rust</dd></div>
       </dl>
     </header>
@@ -81,7 +84,7 @@
     <div class="tldr">
       <ul>
         <li><strong>jiraiya</strong> lets you, or an AI agent, work on Jira and Confluence as Markdown, from a terminal or through MCP.</li>
-        <li>It suits you if content has structure worth keeping, such as panels, status lozenges and inline comments, and you want to see a change before it is sent.</li>
+        <li>Its main difference is fidelity: structure such as panels, table layouts, macros and comment anchors is written out in the Markdown instead of being dropped.</li>
         <li>It is not the right pick for everyone: it is pre-1.0, it is built around Atlassian Cloud, and its Server and Data Center support has only been tested against mock servers.</li>
       </ul>
     </div>
@@ -137,45 +140,63 @@ Freeze deploys first.
       <p>Commands and MCP tools mostly keep their names, but several now behave differently. Read each issue and page again with jiraiya before editing it: a Jira write now applies more of the document, so an old saved file can undo someone's change. The <a href="https://github.com/rust-works/jiraiya/blob/main/docs/migrating-from-omni-dev.md">migration guide</a> lists the differences.</p>
     </aside>
 
+    <h2 id="fidelity">Will your formatting survive an edit?</h2>
+    <p class="lead">Turning ADF into ordinary Markdown loses things, because Markdown has no panel, status lozenge or comment anchor. It is the question to ask of any tool that lets an agent rewrite your pages.</p>
+    <div class="table-wrap wide" id="fidelity-compared" data-linkable>
+      <table>
+        <caption>What each project says, and what its users report. Links are to reports open on 2026-12-24 unless marked.</caption>
+        <thead><tr><th>Tool</th><th>How content is handled</th><th>Known limits</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">jiraiya</th><td>Markdown with directives for what Markdown lacks. What it cannot express is kept as JSON.</td><td>Tested rather than proven, and a whole-document write replaces the body</td></tr>
+          <tr><th scope="row">Atlassian’s MCP server</th><td>Markdown is lossy. Replies on its tracker say v2 adds a lossless HTML format, used by default.</td><td>With Markdown, <a href="https://github.com/atlassian/atlassian-mcp-server/issues/54">inline comment anchors</a> (closed) and <a href="https://github.com/atlassian/atlassian-mcp-server/issues/126">images and tables of contents</a> were lost. On v2, <a href="https://github.com/atlassian/atlassian-mcp-server/issues/269">a small edit can drop table layout across the page</a>.</td></tr>
+          <tr><th scope="row">mcp-atlassian</th><td>Markdown by default. Confluence storage format and section updates are offered to keep macros and layouts.</td><td>Reports of <a href="https://github.com/sooperset/mcp-atlassian/issues/1255">links and macro content dropped on read</a>, <a href="https://github.com/sooperset/mcp-atlassian/issues/1630">literal asterisks deleted on write</a> and <a href="https://github.com/sooperset/mcp-atlassian/issues/1678">images lost when a comment is edited</a></td></tr>
+          <tr><th scope="row">jira-cli</th><td>ADF to Markdown for editing, then back to Jira’s wiki markup. An edited description is replaced whole.</td><td>Its README warns that not every node translates. Its converter has no status lozenges, dates, task lists or expands. <a href="https://github.com/ankitpokhrel/jira-cli/issues/1040">Lists and headings can be glued to the paragraph above</a>.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>For jiraiya, the <a href="https://github.com/rust-works/jiraiya/blob/main/docs/why-jfm.md#what-is-guaranteed-and-what-is-not">claim is specific</a>: a test covers every node type in Atlassian’s schema, and each must come back from Markdown with the same content. I also ran version 0.2.0 offline over a left-aligned table, a non-breaking space, a table of contents macro, an image and an inline comment anchor, and got identical ADF back. Literal asterisks read from Jira come back as literal asterisks.</p>
+    <aside class="callout warn">
+      <p class="callout-title">Markdown is still Markdown</p>
+      <p>If you type <code>*.py and build/*</code> into a file yourself, the asterisks mean italics, as in standard Markdown. Write <code>\*</code> for a literal one, and use <code>--dry-run</code> to see what will be sent.</p>
+    </aside>
+
+    <h2 id="features">What each tool covers</h2>
+    <p class="lead">jiraiya is broad across Jira and Confluence, but it is not a superset of the others.</p>
+    <div class="table-wrap wide" id="feature-matrix" data-linkable>
+      <table>
+        <caption>From each tool’s own documentation. Green ✓ is good, yellow ~ is partial or unconfirmed, red ✗ is missing. “Not listed” means I did not find it there, not that it is certainly missing.</caption>
+        <thead><tr><th>Capability</th><th>jiraiya</th><th>Atlassian MCP</th><th>mcp-atlassian</th><th>jira-cli</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Jira issues, search, comments, transitions</th><td class="good"><span aria-hidden="true">✓</span> Yes</td><td class="good"><span aria-hidden="true">✓</span> Yes</td><td class="good"><span aria-hidden="true">✓</span> Yes</td><td class="good"><span aria-hidden="true">✓</span> Yes</td></tr>
+          <tr><th scope="row">Jira attachments</th><td class="good"><span aria-hidden="true">✓</span> Yes</td><td class="good"><span aria-hidden="true">✓</span> Yes</td><td class="good"><span aria-hidden="true">✓</span> Yes</td><td class="mild"><span aria-hidden="true">~</span> Not listed</td></tr>
+          <tr><th scope="row">Boards and sprints</th><td class="good"><span aria-hidden="true">✓</span> Yes</td><td class="good"><span aria-hidden="true">✓</span> Yes</td><td class="good"><span aria-hidden="true">✓</span> Yes</td><td class="mild"><span aria-hidden="true">~</span> List, add</td></tr>
+          <tr><th scope="row">Jira administration</th><td class="good"><span aria-hidden="true">✓</span> Projects, workflows, screens, fields</td><td class="mild"><span aria-hidden="true">~</span> Projects, screens; workflows read-only</td><td class="mild"><span aria-hidden="true">~</span> Not listed</td><td class="mild"><span aria-hidden="true">~</span> Not listed</td></tr>
+          <tr><th scope="row">Jira Forms</th><td class="good"><span aria-hidden="true">✓</span> Read, answer, submit</td><td class="mild"><span aria-hidden="true">~</span> Not listed</td><td class="mild"><span aria-hidden="true">~</span> Read, answer</td><td class="mild"><span aria-hidden="true">~</span> Not listed</td></tr>
+          <tr><th scope="row">Service desk queues, requests, SLAs</th><td class="bad"><span aria-hidden="true">✗</span> No, comments only</td><td class="good"><span aria-hidden="true">✓</span> Service management tools</td><td class="good"><span aria-hidden="true">✓</span> Queues, requests, SLAs</td><td class="mild"><span aria-hidden="true">~</span> Not listed</td></tr>
+          <tr><th scope="row">Confluence pages, search, comments</th><td class="good"><span aria-hidden="true">✓</span> Yes</td><td class="good"><span aria-hidden="true">✓</span> Yes</td><td class="good"><span aria-hidden="true">✓</span> Yes</td><td class="bad"><span aria-hidden="true">✗</span> No, Jira only</td></tr>
+          <tr><th scope="row">Export Confluence</th><td class="good"><span aria-hidden="true">✓</span> Offline HTML</td><td class="good"><span aria-hidden="true">✓</span> PDF, Word</td><td class="mild"><span aria-hidden="true">~</span> Not listed</td><td class="bad"><span aria-hidden="true">✗</span> No</td></tr>
+          <tr><th scope="row">Bitbucket, Compass, Loom</th><td class="bad"><span aria-hidden="true">✗</span> No</td><td class="good"><span aria-hidden="true">✓</span> Yes</td><td class="mild"><span aria-hidden="true">~</span> Not listed</td><td class="bad"><span aria-hidden="true">✗</span> No</td></tr>
+          <tr><th scope="row">Command line</th><td class="good"><span aria-hidden="true">✓</span> Yes</td><td class="bad"><span aria-hidden="true">✗</span> No</td><td class="bad"><span aria-hidden="true">✗</span> No</td><td class="good"><span aria-hidden="true">✓</span> Yes, interactive</td></tr>
+          <tr><th scope="row">MCP server</th><td class="good"><span aria-hidden="true">✓</span> Yes</td><td class="good"><span aria-hidden="true">✓</span> Yes</td><td class="good"><span aria-hidden="true">✓</span> Yes</td><td class="bad"><span aria-hidden="true">✗</span> No</td></tr>
+          <tr><th scope="row">Server and Data Center</th><td class="mild"><span aria-hidden="true">~</span> Partial, mock-tested</td><td class="bad"><span aria-hidden="true">✗</span> No, Cloud only</td><td class="good"><span aria-hidden="true">✓</span> Yes</td><td class="good"><span aria-hidden="true">✓</span> Yes</td></tr>
+        </tbody>
+      </table>
+    </div>
+
     <h2 id="when-to-choose">When to choose jiraiya, and when not to</h2>
     <p class="lead">There are good alternatives, and for some jobs they are the better choice.</p>
-    <div class="compare wide">
-      <div class="option chosen">
-        <h3>jiraiya</h3>
-        <p>A local CLI and MCP server built around editing content as files.</p>
-        <ul class="pros"><li>Jira and Confluence in one tool, from a shell or an agent</li><li>Markdown you can diff, review and keep in git</li><li>Checks and dry runs before writes</li></ul>
-        <ul class="cons"><li>Pre-1.0, so behaviour can still change</li><li>You install and update it yourself</li><li>No Bitbucket or Compass</li></ul>
-      </div>
-      <div class="option">
-        <h3><a href="https://github.com/atlassian/atlassian-mcp-server">Atlassian's MCP server</a></h3>
-        <p>The official server, hosted by Atlassian for Cloud sites.</p>
-        <ul class="pros"><li>Official, with nothing to host</li><li>Also covers Jira Service Management, Bitbucket Cloud, Compass and more</li></ul>
-        <ul class="cons"><li>Needs an Atlassian Cloud site</li><li>Some enriched tools use Rovo credits</li></ul>
-      </div>
-      <div class="option">
-        <h3><a href="https://github.com/sooperset/mcp-atlassian">mcp-atlassian</a></h3>
-        <p>A community MCP server, MIT licensed.</p>
-        <ul class="pros"><li>States support for Cloud, Jira 8.14+ and Confluence 6.0+ on Server or Data Center</li></ul>
-        <ul class="cons"><li>An MCP server, so less suited to shell scripts</li></ul>
-      </div>
-      <div class="option">
-        <h3><a href="https://github.com/ankitpokhrel/jira-cli">jira-cli</a></h3>
-        <p>An interactive terminal client for Jira.</p>
-        <ul class="pros"><li>A browsable terminal interface, on Cloud and Server</li><li>Accepts Markdown for descriptions and comments</li></ul>
-        <ul class="cons"><li>Jira only</li><li>Its README notes that not every Atlassian node translates properly</li></ul>
-      </div>
-    </div>
     <div class="table-wrap wide" id="choose-by-need" data-linkable>
       <table>
-        <caption>Choose by what you need. Other tools checked against their own pages on 2026-12-24; they change, so check again.</caption>
+        <caption>Choose by what you need. I have not run the other tools; this comes from their documentation, code and issue trackers on 2026-12-24.</caption>
         <thead><tr><th>If you need…</th><th>Choose</th></tr></thead>
         <tbody>
           <tr><td>To have an agent edit pages or issues that hold panels, tables or inline comments</td><td>jiraiya</td></tr>
           <tr><td>Content as local files to review before it is published</td><td>jiraiya</td></tr>
           <tr><td>Both a command line for scripts and an MCP server for agents</td><td>jiraiya</td></tr>
-          <tr><td>An official, hosted server with no install</td><td>Atlassian's MCP server</td></tr>
-          <tr><td>Server or Data Center as your main platform</td><td>mcp-atlassian, or jira-cli for Jira alone</td></tr>
-          <tr><td>To browse and triage Jira by hand in a terminal</td><td>jira-cli</td></tr>
+          <tr><td>An official, hosted server with no install, or Bitbucket and Compass too</td><td><a href="https://github.com/atlassian/atlassian-mcp-server">Atlassian’s MCP server</a></td></tr>
+          <tr><td>Service desk queues or SLAs</td><td><a href="https://github.com/sooperset/mcp-atlassian">mcp-atlassian</a>, or Atlassian’s server</td></tr>
+          <tr><td>Server or Data Center as your main platform</td><td>mcp-atlassian, or <a href="https://github.com/ankitpokhrel/jira-cli">jira-cli</a> for Jira alone</td></tr>
+          <tr><td>An interactive, scrollable issue list in the terminal (jiraiya triages by command only)</td><td>jira-cli</td></tr>
         </tbody>
       </table>
     </div>
