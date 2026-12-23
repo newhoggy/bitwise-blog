@@ -54,6 +54,9 @@
       .bh-hero .jr-hero { grid-template-columns: minmax(0, 1fr); gap: var(--space-3); }
       .bh-hero .jr-mascot { width: 112px; grid-row: 1; }
     }
+    #feature-matrix td.good { background: var(--ok-soft); }
+    #feature-matrix td.mild { background: var(--warn-soft); }
+    #feature-matrix td.bad { background: var(--danger-soft); }
   </style>
 </head>
 <body data-home="../index.html">
@@ -161,21 +164,21 @@ Freeze deploys first.
     <p class="lead">jiraiya is broad across Jira and Confluence, but it is not a superset of the others.</p>
     <div class="table-wrap wide" id="feature-matrix" data-linkable>
       <table>
-        <caption>From each tool’s own documentation. “Not listed” means I did not find it there, not that it is certainly missing.</caption>
+        <caption>From each tool’s own documentation. Green ✓ is good, yellow ~ is partial or unconfirmed, red ✗ is missing. “Not listed” means I did not find it there, not that it is certainly missing.</caption>
         <thead><tr><th>Capability</th><th>jiraiya</th><th>Atlassian MCP</th><th>mcp-atlassian</th><th>jira-cli</th></tr></thead>
         <tbody>
-          <tr><th scope="row">Jira issues, search, comments, transitions</th><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
-          <tr><th scope="row">Jira attachments</th><td>Yes</td><td>Yes</td><td>Yes</td><td>Not listed</td></tr>
-          <tr><th scope="row">Boards and sprints</th><td>Yes</td><td>Yes</td><td>Yes</td><td>List, add</td></tr>
-          <tr><th scope="row">Jira administration</th><td>Projects, workflows, screens, fields</td><td>Projects, screens; workflows read-only</td><td>Not listed</td><td>Not listed</td></tr>
-          <tr><th scope="row">Jira Forms</th><td>Read, answer, submit</td><td>Not listed</td><td>Read, answer</td><td>Not listed</td></tr>
-          <tr><th scope="row">Service desk queues, requests, SLAs</th><td>No, comments only</td><td>Service management tools</td><td>Queues, requests, SLAs</td><td>Not listed</td></tr>
-          <tr><th scope="row">Confluence pages, search, comments</th><td>Yes</td><td>Yes</td><td>Yes</td><td>No, Jira only</td></tr>
-          <tr><th scope="row">Export Confluence</th><td>Offline HTML</td><td>PDF, Word</td><td>Not listed</td><td>No</td></tr>
-          <tr><th scope="row">Bitbucket, Compass, Loom</th><td>No</td><td>Yes</td><td>Not listed</td><td>No</td></tr>
-          <tr><th scope="row">Command line</th><td>Yes</td><td>No</td><td>No</td><td>Yes, interactive</td></tr>
-          <tr><th scope="row">MCP server</th><td>Yes</td><td>Yes</td><td>Yes</td><td>No</td></tr>
-          <tr><th scope="row">Server and Data Center</th><td>Partial, mock-tested</td><td>No, Cloud only</td><td>Yes</td><td>Yes</td></tr>
+          <tr><th scope="row">Jira issues, search, comments, transitions</th><td class="good"><span aria-hidden="true">✓</span> Yes</td><td class="good"><span aria-hidden="true">✓</span> Yes</td><td class="good"><span aria-hidden="true">✓</span> Yes</td><td class="good"><span aria-hidden="true">✓</span> Yes</td></tr>
+          <tr><th scope="row">Jira attachments</th><td class="good"><span aria-hidden="true">✓</span> Yes</td><td class="good"><span aria-hidden="true">✓</span> Yes</td><td class="good"><span aria-hidden="true">✓</span> Yes</td><td class="mild"><span aria-hidden="true">~</span> Not listed</td></tr>
+          <tr><th scope="row">Boards and sprints</th><td class="good"><span aria-hidden="true">✓</span> Yes</td><td class="good"><span aria-hidden="true">✓</span> Yes</td><td class="good"><span aria-hidden="true">✓</span> Yes</td><td class="mild"><span aria-hidden="true">~</span> List, add</td></tr>
+          <tr><th scope="row">Jira administration</th><td class="good"><span aria-hidden="true">✓</span> Projects, workflows, screens, fields</td><td class="mild"><span aria-hidden="true">~</span> Projects, screens; workflows read-only</td><td class="mild"><span aria-hidden="true">~</span> Not listed</td><td class="mild"><span aria-hidden="true">~</span> Not listed</td></tr>
+          <tr><th scope="row">Jira Forms</th><td class="good"><span aria-hidden="true">✓</span> Read, answer, submit</td><td class="mild"><span aria-hidden="true">~</span> Not listed</td><td class="mild"><span aria-hidden="true">~</span> Read, answer</td><td class="mild"><span aria-hidden="true">~</span> Not listed</td></tr>
+          <tr><th scope="row">Service desk queues, requests, SLAs</th><td class="bad"><span aria-hidden="true">✗</span> No, comments only</td><td class="good"><span aria-hidden="true">✓</span> Service management tools</td><td class="good"><span aria-hidden="true">✓</span> Queues, requests, SLAs</td><td class="mild"><span aria-hidden="true">~</span> Not listed</td></tr>
+          <tr><th scope="row">Confluence pages, search, comments</th><td class="good"><span aria-hidden="true">✓</span> Yes</td><td class="good"><span aria-hidden="true">✓</span> Yes</td><td class="good"><span aria-hidden="true">✓</span> Yes</td><td class="bad"><span aria-hidden="true">✗</span> No, Jira only</td></tr>
+          <tr><th scope="row">Export Confluence</th><td class="good"><span aria-hidden="true">✓</span> Offline HTML</td><td class="good"><span aria-hidden="true">✓</span> PDF, Word</td><td class="mild"><span aria-hidden="true">~</span> Not listed</td><td class="bad"><span aria-hidden="true">✗</span> No</td></tr>
+          <tr><th scope="row">Bitbucket, Compass, Loom</th><td class="bad"><span aria-hidden="true">✗</span> No</td><td class="good"><span aria-hidden="true">✓</span> Yes</td><td class="mild"><span aria-hidden="true">~</span> Not listed</td><td class="bad"><span aria-hidden="true">✗</span> No</td></tr>
+          <tr><th scope="row">Command line</th><td class="good"><span aria-hidden="true">✓</span> Yes</td><td class="bad"><span aria-hidden="true">✗</span> No</td><td class="bad"><span aria-hidden="true">✗</span> No</td><td class="good"><span aria-hidden="true">✓</span> Yes, interactive</td></tr>
+          <tr><th scope="row">MCP server</th><td class="good"><span aria-hidden="true">✓</span> Yes</td><td class="good"><span aria-hidden="true">✓</span> Yes</td><td class="good"><span aria-hidden="true">✓</span> Yes</td><td class="bad"><span aria-hidden="true">✗</span> No</td></tr>
+          <tr><th scope="row">Server and Data Center</th><td class="mild"><span aria-hidden="true">~</span> Partial, mock-tested</td><td class="bad"><span aria-hidden="true">✗</span> No, Cloud only</td><td class="good"><span aria-hidden="true">✓</span> Yes</td><td class="good"><span aria-hidden="true">✓</span> Yes</td></tr>
         </tbody>
       </table>
     </div>
