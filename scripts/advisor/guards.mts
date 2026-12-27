@@ -187,9 +187,8 @@ function scan(file: string, words: Word[], runs: RunSet): LeakHit[] {
  */
 export function findRuns(file: string, text: string, runs: RunSet): LeakHit[] {
   let line = 1;
-  const wordsIn = (segment: string): Word[] => {
+  const wordsIn = (segment: string, words: Word[] = []): Word[] => {
     const lower = decoded(segment).toLowerCase().replaceAll("’", "'");
-    const words: Word[] = [];
     let at = 0;
     for (const m of lower.matchAll(WORD)) {
       for (; at < m.index; at++) if (lower[at] === "\n") line++;
@@ -198,15 +197,16 @@ export function findRuns(file: string, text: string, runs: RunSet): LeakHit[] {
     for (; at < lower.length; at++) if (lower[at] === "\n") line++;
     return words;
   };
+  // Appended to in place: spreading a long file's words into `push` overflows the stack.
   const prose: Word[] = [];
   const hits: LeakHit[] = [];
   let last = 0;
   for (const tag of text.matchAll(TAG)) {
-    prose.push(...wordsIn(text.slice(last, tag.index)));
+    wordsIn(text.slice(last, tag.index), prose);
     hits.push(...scan(file, wordsIn(tag[0]), runs));
     last = tag.index + tag[0].length;
   }
-  prose.push(...wordsIn(text.slice(last)));
+  wordsIn(text.slice(last), prose);
   return [...hits, ...scan(file, prose, runs)].sort((a, b) => a.line - b.line);
 }
 

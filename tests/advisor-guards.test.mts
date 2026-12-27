@@ -206,6 +206,12 @@ test("findRuns: reads attribute values, tags with no prose breaking, and the esc
   assert.equal(multiline[0].line, 4, "the line of the quote, counting through tags");
 });
 
+test("findRuns: reads a file with more words than a call can take arguments, as corpus/leak-hashes.txt has", () => {
+  const runs = quoteRuns(atlas(QUOTE));
+  const filler = "deadbeef00000000\n".repeat(530_000);
+  assert.deepEqual(findRuns("f", `${filler}<p>${filler}${QUOTE}`, runs).map((h) => h.line), [1_060_001]);
+});
+
 test("findRuns and quoteRuns survive bad input, and their errors hold no text", () => {
   const runs = quoteRuns(atlas(QUOTE));
   for (const odd of ["&#x110000;", "&#99999999;", "&#xD800;", "&nosuch;", "a < b and c > d", "\\u12", "<"]) assert.deepEqual(findRuns("f", odd, runs), [], odd);
