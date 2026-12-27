@@ -103,7 +103,12 @@ Guards, because a rule that must hold every time belongs in a check:
 general_prose.jsonl, thoughts/, library/
 ```
 
-Clone the private data repo anywhere outside this repository, then point each checkout at it. Run the command
+It is a git repository of its own, `newhoggy/bitwise-advisor-data` on GitHub, and that repository must stay private. All of
+it is pushed there, including `voice_negatives.jsonl` and `evals/authored.jsonl`: the owner decided that a private
+repository is private enough for them (#239). Without a remote, the only copy was on one machine. Commit and push there
+after syncing posts.
+
+Clone it anywhere outside this repository (`git clone git@github.com:newhoggy/bitwise-advisor-data.git`), then point each checkout at it. Run the command
 in the checkout to link, and pass the path of the data clone (git worktrees don't share ignored files, so this is
 once inside each worktree, with the same argument every time):
 
